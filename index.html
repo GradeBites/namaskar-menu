@@ -1,0 +1,3057 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16372c">
+  <meta name="description" content="Namaskar Indian Restaurant digital menu and ordering.">
+  <title>Namaskar | Indian Restaurant</title>
+  <!-- WEBSITE STYLES -->
+  <link rel="stylesheet" href="Style.css?v=8">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="pictures/icon-192.png">
+  <!-- RESTAURANT SETTINGS + HTML MENU READER -->
+  <script defer src="menu-data.js?v=8"></script>
+  <!-- CART, LANGUAGE, SEARCH AND WHATSAPP ORDERING -->
+  <script defer src="app.js?v=8"></script>
+</head>
+<body class="menu-page">
+<!-- 01. HEADER / LOGO / NAVIGATION -->
+<header class="site-header">
+  <div class="header-inner">
+    <!-- BRAND LOGO: replace the image file or adjust .brand-logo in Style.css -->
+    <a href="#top" class="brand" aria-label="Namaskar home">
+      <img class="brand-logo" src="pictures/namaskar-logo.png" alt="Namaskar">
+    </a>
+    <nav class="header-actions" aria-label="Restaurant navigation">
+      <button id="locBtn" class="outline-button" type="button"><span class="pin" aria-hidden="true"></span><span data-i18n="locations">Locations</span></button>
+      <button id="langToggle" class="outline-button lang" type="button" aria-label="Switch language">العربية</button>
+      <a class="bag-button" href="#checkout" aria-label="View order"><span class="bag-icon" aria-hidden="true"></span><span id="headerCount">0</span></a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <!-- 02. MAIN BANNER -->
+  <section class="hero-banner" aria-labelledby="heroTitle">
+    <img src="pictures/hero.webp" alt="Illustrative Indian food photography">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 id="heroTitle" data-i18n="hero">A taste of India.</h1>
+        <p data-i18n="heroDesc">From fragrant spices to comforting classics, find your favourite dish.</p>
+        <a href="#menu" class="hero-button" data-i18n="explore">Explore the menu <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+  <div id="demoNotice" class="demo-note" hidden data-i18n="demo">Design preview</div>
+  <div class="order-layout">
+    <!-- 03. MENU / SEARCH / CATEGORY FILTERS -->
+    <section class="menu-section" id="menu">
+      <div class="menu-heading">
+        <div><h2 data-i18n="ourMenu">Our menu</h2><p data-i18n="chooseDish">Choose what you’re craving.</p></div>
+        <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Search dishes" data-ph="search" aria-label="Search dishes"></label>
+      </div>
+      <nav class="category-nav" id="categoryNav" aria-label="Menu categories"></nav>
+            <!-- ==========================================================
+           MENU ITEMS — EDIT ALL DISHES HERE IN index.html
+           - Each CATEGORY starts with <section data-category="...">.
+           - Each PRODUCT starts with <article data-id="...">.
+           - Change the image by editing the img src attribute.
+           - Change the two names and the price-value text.
+           - Fill in descriptions and ingredients if verified.
+           - Keep each product data-id unique and unchanged.
+           - The cart and receipt read these same HTML blocks automatically.
+           ========================================================== -->
+      <div class="menu-grid" id="menuGrid">
+
+        <!-- ==================== CATEGORY 01: BIRYANI ==================== -->
+        <section class="menu-group" data-category="biryani">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Biryani</h3>
+              <p class="category-ar" lang="ar">برياني</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Chicken Biryani -->
+            <article class="food-card compact-card has-photo" data-id="1">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/chicken-biryani.webp" alt="Chicken Biryani" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Chicken Biryani</span>
+                  <span class="name-ar" lang="ar">برياني دجاج</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.900</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Mutton Biryani -->
+            <article class="food-card compact-card" data-id="7">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/chicken-biryani.webp" alt="Mutton Biryani" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mutton Biryani</span>
+                  <span class="name-ar" lang="ar">برياني لحم</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Prawns Biryani -->
+            <article class="food-card compact-card" data-id="8">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/prawns biriyani.jpeg"  alt="Prawns Biryani" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Prawns Biryani</span>
+                  <span class="name-ar" lang="ar">برياني روبيان</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.900</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 04: Lobster Biryani -->
+            <article class="food-card compact-card" data-id="9">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/prawns biriyani.jpeg" alt="Lobster Biryani" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Lobster Biryani</span>
+                  <span class="name-ar" lang="ar">برياني لوبستر</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">12.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 05: Veg Biryani -->
+            <article class="food-card compact-card" data-id="10">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/veg biriyani.jpeg" alt="Veg Biryani" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Veg Biryani</span>
+                  <span class="name-ar" lang="ar">برياني الخضار</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+        <!-- END CATEGORY 01: BIRYANI -->
+
+        <!-- ==================== CATEGORY 02: MAIN COURSE ==================== -->
+        <section class="menu-group" data-category="main">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Main Course</h3>
+              <p class="category-ar" lang="ar">الأطباق الرئيسية</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Butter Chicken -->
+            <article class="food-card compact-card" data-id="2">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/butter chicken.jpeg" alt="Butter Chicken" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Butter Chicken</span>
+                  <span class="name-ar" lang="ar">بتر تشكن</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Chicken Tikka Masala -->
+            <article class="food-card compact-card" data-id="11">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/chicken tikka masala.jpeg" alt="Chicken Tikka Masala" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Chicken Tikka Masala</span>
+                  <span class="name-ar" lang="ar">دجاج تكا ماسالا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Chicken Tawa -->
+            <article class="food-card compact-card" data-id="12">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/chicken tawa.jpeg" alt="Chicken Tawa" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Chicken Tawa</span>
+                  <span class="name-ar" lang="ar">تاوا دجاج</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 04: Bhuna Mutton -->
+            <article class="food-card compact-card" data-id="13">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/bhuna mutton.jpeg" alt="Bhuna Mutton" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Bhuna Mutton</span>
+                  <span class="name-ar" lang="ar">لحم البونا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 05: Mutton Tawa -->
+            <article class="food-card compact-card" data-id="14">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image"  src="pictures/.jpeg"  alt="Mutton Tawa" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mutton Tawa</span>
+                  <span class="name-ar" lang="ar">تاوا لحم</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 06: Chicken Sizzler -->
+            <article class="food-card compact-card has-photo" data-id="15">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/chicken-sizzler.webp" alt="Chicken Sizzler" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Chicken Sizzler</span>
+                  <span class="name-ar" lang="ar">سيزلر الدجاج</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 07: Prawns Masala -->
+            <article class="food-card compact-card" data-id="16">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/prawns masala.jpeg" alt="Prawns Masala" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Prawns Masala</span>
+                  <span class="name-ar" lang="ar">روبيان ماسالا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 08: Kolkata Shrimps -->
+            <article class="food-card compact-card" data-id="17">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/KOLKATA SHRIMPS.jpeg" alt="Kolkata Shrimps" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Kolkata Shrimps</span>
+                  <span class="name-ar" lang="ar">كلكتا روبيان</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 09: Prawns Sizzler -->
+            <article class="food-card compact-card has-photo" data-id="18">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/prawns-sizzler.webp" alt="Prawns Sizzler" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Prawns Sizzler</span>
+                  <span class="name-ar" lang="ar">سيزلر الروبيان</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">5.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 10: Mix Veg Kolhapuri -->
+            <article class="food-card compact-card" data-id="19">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/MIX VEG KOLHAPURI.jpeg" alt="Mix Veg Kolhapuri" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mix Veg Kolhapuri</span>
+                  <span class="name-ar" lang="ar">كولهابوري مكس الخضار</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 11: Paneer Tikka Masala -->
+            <article class="food-card compact-card" data-id="20">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/paneer tikka masala.jpeg" alt="Paneer Tikka Masala" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Paneer Tikka Masala</span>
+                  <span class="name-ar" lang="ar">بانير تيكا ماسالا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 12: Yellow Dal Tadka -->
+            <article class="food-card compact-card has-photo" data-id="79">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/yellow-dal-tadka.webp" alt="Yellow Dal Tadka" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Yellow Dal Tadka</span>
+                  <span class="name-ar" lang="ar">عدس أصفر</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+<!-- PRODUCT 13: New Item -->
+<article class="food-card compact-card has-photo" data-id="80">
+
+  <!-- PRODUCT IMAGE -->
+  <button class="food-photo" type="button" data-action="details">
+    <img class="dish-image" src="pictures/PANEER MAKHANI.jpeg" alt="Paneer Makhani" loading="lazy">
+  </button>
+
+  <div class="food-body">
+
+    <!-- PRODUCT NAME -->
+    <button class="dish-name" type="button" data-action="details">
+      <span class="name-en" lang="en">Paneer Makhani</span>
+      <span class="name-ar" lang="ar">بانير مكاني</span>
+    </button>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="dish-details">
+      <p class="description-en" lang="en"></p>
+      <p class="description-ar" lang="ar"></p>
+      <div class="dish-ingredients" hidden>
+        <ul class="ingredients-en"></ul>
+        <ul class="ingredients-ar"></ul>
+      </div>
+    </div>
+
+    <!-- PRODUCT PRICE -->
+    <div class="food-bottom">
+      <span class="food-price">
+        <span class="price-value">3.200</span> OMR
+      </span>
+      <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+    </div>
+
+  </div>
+</article>
+          </div>
+			
+        </section>
+        <!-- END CATEGORY 02: MAIN COURSE -->
+
+        <!-- ==================== CATEGORY 03: YOGHURT ==================== -->
+        <section class="menu-group" data-category="yoghurt">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Yoghurt</h3>
+              <p class="category-ar" lang="ar">زبادي</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Cucumber Raita -->
+            <article class="food-card compact-card" data-id="21">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/cucumber raita.jpeg" alt="Cucumber Raita" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Cucumber Raita</span>
+                  <span class="name-ar" lang="ar">الخيار بالروب</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Mix Raita -->
+            <article class="food-card compact-card" data-id="22">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/mix raita.jpeg" alt="Mix Raita" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mix Raita</span>
+                  <span class="name-ar" lang="ar">مكس الخضار بالروب</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Plain Yoghurt -->
+            <article class="food-card compact-card" data-id="23">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/.jpeg" alt="Plain Yoghurt" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Plain Yoghurt</span>
+                  <span class="name-ar" lang="ar">زبادي سادة</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+        <!-- END CATEGORY 03: YOGHURT -->
+
+        <!-- ==================== CATEGORY 04: STARTERS ==================== -->
+        <section class="menu-group" data-category="starters">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Starters</h3>
+              <p class="category-ar" lang="ar">مقبلات</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Paratha Volcano -->
+            <article class="food-card compact-card" data-id="24">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/paratha volcano.jpeg" alt="Paratha Volcano" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Paratha Volcano</span>
+                  <span class="name-ar" lang="ar">براتا فولكينو</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Nimbu Jinga -->
+            <article class="food-card compact-card" data-id="25">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/nimbu jinga.jpeg" alt="Nimbu Jinga" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Nimbu Jinga</span>
+                  <span class="name-ar" lang="ar">روبيان نيمبو جينجا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">5.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Chicken Tikka -->
+            <article class="food-card compact-card" data-id="26">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/chicken tikka.jpeg" alt="Chicken Tikka" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Chicken Tikka</span>
+                  <span class="name-ar" lang="ar">دجاج تكا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 04: Cheese Ball -->
+            <article class="food-card compact-card" data-id="27">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/CHEESE BALL.jpeg" alt="Cheese Ball" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Cheese Ball</span>
+                  <span class="name-ar" lang="ar">كرات الجبن</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 05: Mumbai Jinga -->
+            <article class="food-card compact-card" data-id="28">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/mumbai jinga.jpeg" alt="Mumbai Jinga" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mumbai Jinga</span>
+                  <span class="name-ar" lang="ar">روبيان مومباي جينجا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 06: Saffron Prawns -->
+            <article class="food-card compact-card" data-id="29">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/saffron prawns.jpeg" alt="Saffron Prawns" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Saffron Prawns</span>
+                  <span class="name-ar" lang="ar">روبيان بالزعفران</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 07: Chicken Sambusa -->
+            <article class="food-card compact-card" data-id="30">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/chicken sambusa.jpeg" alt="Chicken Sambusa" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Chicken Sambusa</span>
+                  <span class="name-ar" lang="ar">سمبوسة دجاج</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 08: Salad Chat -->
+            <article class="food-card compact-card" data-id="31">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/salad chat.jpeg" alt="Salad Chat" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Salad Chat</span>
+                  <span class="name-ar" lang="ar">سلطة الشات</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 09: Special Salad -->
+            <article class="food-card compact-card has-photo" data-id="32">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/special-salad.webp" alt="Special Salad" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Special Salad</span>
+                  <span class="name-ar" lang="ar">سلطة خاصة</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 10: Dynamite Shrimp -->
+            <article class="food-card compact-card" data-id="33">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/dynamite shrimps.jpeg" alt="Dynamite Shrimp" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Dynamite Shrimp</span>
+                  <span class="name-ar" lang="ar">روبيان ديناميت</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 11: Lobster Tandoori -->
+            <article class="food-card compact-card" data-id="34">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/.jpeg" alt="Lobster Tandoori" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Lobster Tandoori</span>
+                  <span class="name-ar" lang="ar">لوبستر تندوري</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">11.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 12: Chicken Tacos -->
+            <article class="food-card compact-card" data-id="35">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/chicken tacos.jpeg" alt="Chicken Tacos" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Chicken Tacos</span>
+                  <span class="name-ar" lang="ar">تاكو دجاج</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 13: Mozzarella Chicken Tikka -->
+            <article class="food-card compact-card" data-id="36">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/.jpeg" alt="Mozzarella Chicken Tikka" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mozzarella Chicken Tikka</span>
+                  <span class="name-ar" lang="ar">دجاج تكا موزاريلا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 14: Bhelpuri Chat -->
+            <article class="food-card compact-card" data-id="37">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/bhelpuri chat.jpeg" alt="Bhelpuri Chat" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Bhelpuri Chat</span>
+                  <span class="name-ar" lang="ar">بيل بوري شات</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 15: Pani Puri -->
+            <article class="food-card compact-card" data-id="38">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/pani puri.jpeg"  alt="Pani Puri" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Pani Puri</span>
+                  <span class="name-ar" lang="ar">باني بوري</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 16: Potato Chat -->
+            <article class="food-card compact-card" data-id="39">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/potato chat.jpeg" alt="Potato Chat" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Potato Chat</span>
+                  <span class="name-ar" lang="ar">بطاطا شات</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 17: Paneer Tikka -->
+            <article class="food-card compact-card" data-id="40">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/paneer tikka.jpeg" alt="Paneer Tikka" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Paneer Tikka</span>
+                  <span class="name-ar" lang="ar">تيكا بانير (جبن)</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+			
+			
+        </section>
+        <!-- END CATEGORY 04: STARTERS -->
+
+        <!-- ==================== CATEGORY 05: DRINKS ==================== -->
+        <section class="menu-group" data-category="drinks">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Drinks</h3>
+              <p class="category-ar" lang="ar">المشروبات</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Classic Mojito -->
+            <article class="food-card compact-card" data-id="41">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/.jpeg" alt="Classic Mojito" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Classic Mojito</span>
+                  <span class="name-ar" lang="ar">موهيتو كلاسيك</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Strawberry Mojito -->
+            <article class="food-card compact-card has-photo" data-id="42">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/strawberry-mojito.webp" alt="Strawberry Mojito" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Strawberry Mojito</span>
+                  <span class="name-ar" lang="ar">موهيتو فراولة</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Vimto Mojito -->
+            <article class="food-card compact-card has-photo" data-id="43">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/vimto-mojito.webp" alt="Vimto Mojito" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Vimto Mojito</span>
+                  <span class="name-ar" lang="ar">موهيتو فيمتو</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 04: Passionfruit Mojito -->
+            <article class="food-card compact-card has-photo" data-id="44">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/passionfruit-mojito.webp" alt="Passionfruit Mojito" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Passionfruit Mojito</span>
+                  <span class="name-ar" lang="ar">موهيتو باشن فروت</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 05: Strawberry Margherita -->
+            <article class="food-card compact-card" data-id="45">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/.jpeg" alt="Strawberry Margherita" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Strawberry Margherita</span>
+                  <span class="name-ar" lang="ar">مارغريتا فراولة</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 06: Mango Margherita -->
+            <article class="food-card compact-card" data-id="46">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/.jpeg" alt="Mango Margherita" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mango Margherita</span>
+                  <span class="name-ar" lang="ar">مارغريتا مانجو</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 07: Laban -->
+            <article class="food-card compact-card has-photo" data-id="47">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/laban.webp" alt="Laban" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Laban</span>
+                  <span class="name-ar" lang="ar">لبن</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 08: Salted Lassi -->
+            <article class="food-card compact-card has-photo" data-id="48">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/salted-lassi.webp" alt="Salted Lassi" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Salted Lassi</span>
+                  <span class="name-ar" lang="ar">لاسي مالح</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 09: Sweet Lassi -->
+            <article class="food-card compact-card has-photo" data-id="49">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/sweet-lassi.webp" alt="Sweet Lassi" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Sweet Lassi</span>
+                  <span class="name-ar" lang="ar">لاسي حلو</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 10: Mango Lassi -->
+            <article class="food-card compact-card has-photo" data-id="6">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/mango-lassi.webp" alt="Mango Lassi" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mango Lassi</span>
+                  <span class="name-ar" lang="ar">لاسي مانجو</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 11: Fresh Orange Juice -->
+            <article class="food-card compact-card has-photo" data-id="50">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/fresh-orange-juice.webp" alt="Fresh Orange Juice" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Fresh Orange Juice</span>
+                  <span class="name-ar" lang="ar">عصير برتقال طازج</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 12: Watermelon Juice -->
+            <article class="food-card compact-card has-photo" data-id="51">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/watermelon-juice.webp" alt="Watermelon Juice" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Watermelon Juice</span>
+                  <span class="name-ar" lang="ar">عصير بطيخ</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 13: Lemon Mint -->
+            <article class="food-card compact-card has-photo" data-id="52">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/lemon-mint.webp" alt="Lemon Mint" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Lemon Mint</span>
+                  <span class="name-ar" lang="ar">ليمون نعناع</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 14: Pepsi -->
+            <article class="food-card compact-card" data-id="53">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/PEPSI.JPG" alt="Pepsi" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Pepsi</span>
+                  <span class="name-ar" lang="ar">بيبسي</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 15: Kinza -->
+            <article class="food-card compact-card" data-id="54">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/KINZA.jpg" alt="Kinza" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Kinza</span>
+                  <span class="name-ar" lang="ar">كينزا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 16: 7UP -->
+            <article class="food-card compact-card" data-id="55">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/7UP.jpg"alt="7UP" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">7UP</span>
+                  <span class="name-ar" lang="ar">سفن أب</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 17: D.Pepsi -->
+            <article class="food-card compact-card" data-id="56">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/D PEPSI.jpg"alt="D.Pepsi" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">D.Pepsi</span>
+                  <span class="name-ar" lang="ar">بيبسي دايت</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 18: Mountain Dew -->
+            <article class="food-card compact-card" data-id="57">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/MOUNTAIN DEW.jpg"alt="Mountain Dew" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mountain Dew</span>
+                  <span class="name-ar" lang="ar">ماونتن ديو</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 19: Highland Spring Water -->
+            <article class="food-card compact-card" data-id="58">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/HIGHLAND SPRING WATER.jpg"alt="Highland Spring Water" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Highland Spring Water</span>
+                  <span class="name-ar" lang="ar">مياه هايلاند سبرينغ</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.700</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 20: San Pellegrino -->
+            <article class="food-card compact-card has-photo" data-id="59">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/san-pellegrino.webp" alt="San Pellegrino" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">San Pellegrino</span>
+                  <span class="name-ar" lang="ar">سان بيليجرينو</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 21: Karak Tea -->
+            <article class="food-card compact-card" data-id="60">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/KARAK.jpg"alt="Karak Tea" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Karak Tea</span>
+                  <span class="name-ar" lang="ar">شاي كرك</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+        <!-- END CATEGORY 05: DRINKS -->
+
+        <!-- ==================== CATEGORY 06: SIDES ==================== -->
+        <section class="menu-group" data-category="sides">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Sides</h3>
+              <p class="category-ar" lang="ar">جانبية</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Biryani Rice -->
+            <article class="food-card compact-card" data-id="61">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/biriyani rice.jpeg" alt="Biryani Rice" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Biryani Rice</span>
+                  <span class="name-ar" lang="ar">عيش برياني</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Steamed Rice -->
+            <article class="food-card compact-card has-photo" data-id="62">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/steamed-rice.webp" alt="Steamed Rice" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Steamed Rice</span>
+                  <span class="name-ar" lang="ar">عيش بخاري</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Jeera Rice -->
+            <article class="food-card compact-card" data-id="63">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/JEERA RICE.jpeg" alt="Jeera Rice" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Jeera Rice</span>
+                  <span class="name-ar" lang="ar">عيش جيرا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 04: Saffron Rice -->
+            <article class="food-card compact-card" data-id="64">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/SAFFRON RICE.jpeg" alt="Saffron Rice" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Saffron Rice</span>
+                  <span class="name-ar" lang="ar">عيش بالزعفران</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 05: Roti -->
+            <article class="food-card compact-card" data-id="65">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/roti.jpeg" alt="Roti" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Roti</span>
+                  <span class="name-ar" lang="ar">روتي</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.300</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 06: Paratha Lachcha -->
+            <article class="food-card compact-card" data-id="66">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/PARATHA LACHHA'.jpeg"  alt="Paratha Lachcha" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Paratha Lachcha</span>
+                  <span class="name-ar" lang="ar">براتا لاشّا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.400</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 07: Naan -->
+            <article class="food-card compact-card" data-id="67">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/naan.jpeg" alt="Naan" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Naan</span>
+                  <span class="name-ar" lang="ar">نان</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.300</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 08: Butter Naan -->
+            <article class="food-card compact-card" data-id="68">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/naan.jpeg" alt="Butter Naan" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Butter Naan</span>
+                  <span class="name-ar" lang="ar">نان بالزبدة</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.400</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 09: Garlic Naan -->
+            <article class="food-card compact-card" data-id="5">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/garlic naan.jpeg" alt="Garlic Naan" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Garlic Naan</span>
+                  <span class="name-ar" lang="ar">نان بالثوم</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">0.600</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 10: Cheese Naan -->
+            <article class="food-card compact-card" data-id="69">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/CHEESE NAAN.jpeg" alt="Cheese Naan" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Cheese Naan</span>
+                  <span class="name-ar" lang="ar">نان بالجبن</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 11: Aloo Paratha -->
+            <article class="food-card compact-card has-photo" data-id="70">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/aloo-paratha.webp" alt="Aloo Paratha" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Aloo Paratha</span>
+                  <span class="name-ar" lang="ar">براتا البطاطا</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 12: French Fries -->
+            <article class="food-card compact-card" data-id="71">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/french fries.jpeg" alt="French Fries" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">French Fries</span>
+                  <span class="name-ar" lang="ar">بطاطا مقلية</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">1.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+        <!-- END CATEGORY 06: SIDES -->
+
+        <!-- ==================== CATEGORY 07: SOUP ==================== -->
+        <section class="menu-group" data-category="soup">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Soup</h3>
+              <p class="category-ar" lang="ar">شوربة</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Lentil Soup -->
+            <article class="food-card compact-card" data-id="72">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/lenthil soup.jpeg" alt="Lentil Soup" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Lentil Soup</span>
+                  <span class="name-ar" lang="ar">شوربة عدس</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Mushroom Soup -->
+            <article class="food-card compact-card" data-id="73">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/MUSHROOM SOUPS.jpeg" alt="Mushroom Soup" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Mushroom Soup</span>
+                  <span class="name-ar" lang="ar">شوربة الفطر</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.200</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Tom Yum Soup -->
+            <article class="food-card compact-card" data-id="74">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" src="pictures/tom yum soup.jpeg" alt="Tom Yum Soup" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Tom Yum Soup</span>
+                  <span class="name-ar" lang="ar">شوربة توم يام</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+        <!-- END CATEGORY 07: SOUP -->
+
+        <!-- ==================== CATEGORY 08: DESSERT ==================== -->
+        <section class="menu-group" data-category="dessert">
+          <div class="menu-group-head">
+            <div class="menu-group-title">
+              <h3 class="category-en" lang="en">Dessert</h3>
+              <p class="category-ar" lang="ar">حلويات</p>
+            </div>
+          </div>
+
+          <div class="menu-group-grid">
+
+            <!-- PRODUCT 01: Lotus Tircle Tart -->
+            <article class="food-card compact-card has-photo" data-id="75">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/lotus-tircle-tart.webp" alt="Lotus Tircle Tart" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Lotus Tircle Tart</span>
+                  <span class="name-ar" lang="ar">كيكة اللوتس</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">4.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 02: Special Gulab Jamun -->
+            <article class="food-card compact-card has-photo" data-id="76">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details">
+                <img class="dish-image" src="pictures/special-gulab-jamun.webp" alt="Special Gulab Jamun" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Special Gulab Jamun</span>
+                  <span class="name-ar" lang="ar">جولاب جامون خاص</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.500</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 03: Coconut Cake -->
+            <article class="food-card compact-card" data-id="77">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" alt="Coconut Cake" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Coconut Cake</span>
+                  <span class="name-ar" lang="ar">كيك جوز الهند</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">3.000</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PRODUCT 04: Carrot Halwa -->
+            <article class="food-card compact-card" data-id="78">
+
+              <!-- PRODUCT IMAGE: add or change the file path in src -->
+              <button class="food-photo" type="button" data-action="details" hidden>
+                <img class="dish-image" alt="Carrot Halwa" loading="lazy">
+              </button>
+
+              <div class="food-body">
+                <!-- PRODUCT NAME (English + Arabic) -->
+                <button class="dish-name" type="button" data-action="details">
+                  <span class="name-en" lang="en">Carrot Halwa</span>
+                  <span class="name-ar" lang="ar">حلوى الجزر</span>
+                </button>
+
+                <!-- PRODUCT DETAILS: add verified descriptions and ingredients -->
+                <div class="dish-details">
+                  <p class="description-en" lang="en"></p>
+                  <p class="description-ar" lang="ar"></p>
+                  <div class="dish-ingredients" hidden>
+                    <ul class="ingredients-en"></ul>
+                    <ul class="ingredients-ar"></ul>
+                  </div>
+                </div>
+
+                <!-- PRODUCT PRICE: edit this number only -->
+                <div class="food-bottom">
+                  <span class="food-price"><span class="price-value">2.800</span> OMR</span>
+                  <button class="add-btn" type="button" data-action="add" data-i18n="add">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+        <!-- END CATEGORY 08: DESSERT -->
+      </div>
+      <!-- END ALL MENU ITEMS -->
+      <p id="emptySearch" class="no-results" hidden data-i18n="noResults">No dishes match your search.</p>
+    </section>
+    <!-- 04. CUSTOMER DETAILS / CART / WHATSAPP CHECKOUT -->
+    <aside class="checkout" id="checkout">
+      <div class="checkout-head"><h2 data-i18n="yourOrder">Your order</h2><span id="cartCount" class="cart-count">0 items</span></div>
+      <section class="checkout-section">
+        <h3 data-i18n="service">Choose your service</h3>
+        <div class="mode-buttons">
+          <button class="mode-btn active" data-mode="car" type="button" aria-pressed="true" data-i18n="carOrder">Car order</button>
+          <button class="mode-btn" data-mode="table" type="button" aria-pressed="false" data-i18n="tableOrder">Table order</button>
+        </div>
+        <label class="field-label" for="customerName" data-i18n="name">Your name</label>
+        <input id="customerName" class="text-field" type="text" maxlength="40" placeholder="Enter your name" data-ph="namePh" autocomplete="name">
+        <label class="field-label" id="locationLabel" for="locationNumber">Car number / plate</label>
+        <input id="locationNumber" class="text-field" type="text" maxlength="30" placeholder="Enter your car number">
+      </section>
+      <section class="checkout-section cart-section">
+        <h3 data-i18n="selection">Selected items</h3>
+        <div id="cartItems" class="cart-items"></div>
+        <label class="field-label" for="customerNote" data-i18n="note">Additional message</label>
+        <textarea id="customerNote" class="text-field" rows="3" maxlength="300" placeholder="e.g. Less spicy, no onions..." data-ph="notePh"></textarea>
+        <div class="total-row"><span data-i18n="total">Order total</span><strong id="cartTotal">0.000 OMR</strong></div>
+        <a id="submitOrder" class="primary-btn checkout-submit" href="https://wa.me/96872803556">Submit Order via WhatsApp</a>
+        <button id="previewOrder" class="secondary-btn preview-order" type="button" data-i18n="viewReceipt">View complete order</button>
+        <p id="checkoutError" class="checkout-error" role="alert" hidden></p>
+        <p class="fine-print" id="finePrint"></p>
+        <a class="contact-wa" id="contactWhatsApp" href="https://wa.me/96872803556">Contact restaurant directly on WhatsApp</a>
+      </section>
+      <section class="service-panel">
+        <h3 data-i18n="needHelp">Need a hand?</h3>
+        <div class="service-actions"><button id="waiterCall" class="secondary-btn" type="button" data-i18n="waiter">Call a waiter</button><button id="billRequest" class="secondary-btn" type="button" data-i18n="bill">Request the bill</button></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<!-- 05. FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#top" class="footer-brand" aria-label="Namaskar home">
+      <img class="footer-logo" src="pictures/namaskar-logo.png" alt="Namaskar">
+    </a>
+    <span data-i18n="restaurant">Indian restaurant</span>
+    <button class="footer-link" id="footerLoc" type="button" data-i18n="locations">Locations</button>
+  </div>
+</footer>
+<!-- 06. PRODUCT DETAILS POPUP — FILLED FROM EACH PRODUCT BLOCK ABOVE -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmName" hidden>
+  <div class="modal-box product-modal"><button class="modal-close" data-close aria-label="Close" type="button">×</button><div id="pmPhoto" class="modal-photo"></div><div class="modal-body"><h2 id="pmName"></h2><p id="pmAr" class="secondary-name"></p><p id="pmDesc" class="modal-desc"></p><h3 id="pmIngredientsTitle" data-i18n="ingredients">Ingredients</h3><ul id="pmIng" class="ingredients"></ul><div class="modal-row"><strong id="pmPrice"></strong><div class="qty-controls"><button id="pmMinus" type="button" aria-label="Decrease quantity">−</button><b id="pmQty">1</b><button id="pmPlus" type="button" aria-label="Increase quantity">+</button></div></div><button id="pmAdd" class="primary-btn" data-i18n="addOrder" type="button">Add to order</button></div></div>
+</div>
+<!-- 07. LOCATION, RECEIPT AND ORDER POPUPS -->
+<div class="modal" id="locModal" role="dialog" aria-modal="true" aria-labelledby="locTitle" hidden>
+  <div class="modal-box"><button class="modal-close" data-close aria-label="Close" type="button">×</button><div class="modal-body"><h2 id="locTitle" data-i18n="ourLocations">Our locations</h2><div id="locList"></div></div></div>
+</div>
+<div class="modal" id="sendModal" role="dialog" aria-modal="true" aria-labelledby="sendTitle" hidden>
+  <div class="modal-box"><button class="modal-close" data-close aria-label="Close" type="button">×</button><div class="modal-body"><h2 id="sendTitle"></h2><p id="sendDesc" class="modal-desc"></p><div id="orderPreview"></div><div class="send-actions"><a class="primary-btn" id="receiptLink" target="_blank" rel="noopener" data-i18n="viewReceipt">View complete order</a><a class="primary-btn wa-btn" id="sendLink" target="_blank" rel="noopener" data-i18n="sendWhatsapp">Open WhatsApp</a><button class="secondary-btn" id="copyLink" data-i18n="copyLink" type="button">Copy order link</button><button class="secondary-btn" id="sendPicture" type="button" data-i18n="picture">Save order picture</button></div></div></div>
+</div>
+<div class="order-dock" aria-label="Submit order">
+  <div class="order-dock-inner">
+    <div class="dock-summary">
+      <span id="dockCount">0 items</span>
+      <strong id="dockTotal">0.000 OMR</strong>
+    </div>
+    <a class="dock-submit" id="dockSubmit" href="https://wa.me/96872803556">
+      <span class="wa-symbol" aria-hidden="true">☎</span>
+      <span id="dockLabel">Submit Order via WhatsApp</span>
+    </a>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+	
+	<script>
+(function () {
+  'use strict';
+  var PHONE = '96872803556';
+  var SITE_URL = ''; // after uploading your site, put its address here, e.g. 'https://namaskar.com/index.html'
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var e = $(id); return e && e.value ? e.value.trim() : ''; }
+  function money(n) { return n.toFixed(3) + ' OMR'; }
+  function say(msg) {
+    var e = $('checkoutError');
+    if (e) { e.textContent = msg; e.hidden = false; }
+    alert(msg);
+  }
+
+  /* ---------- menu data read from the HTML cards ---------- */
+  function menu() {
+    var list = [];
+    document.querySelectorAll('article[data-id]').forEach(function (a) {
+      var n = a.querySelector('.name-en'), ar = a.querySelector('.name-ar'),
+          p = a.querySelector('.price-value'), img = a.querySelector('img.dish-image');
+      if (!n) return;
+      list.push({
+        id: a.getAttribute('data-id'),
+        name: n.textContent.trim(),
+        ar: ar ? ar.textContent.trim() : '',
+        price: parseFloat(p ? p.textContent : 0) || 0,
+        img: img ? img.src : ''            // .src gives the full absolute URL
+      });
+    });
+    return list;
+  }
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === String(id)) return list[i];
+    return null;
+  }
+
+  /* ---------- read the cart shown on screen ---------- */
+  function cart() {
+    var box = $('cartItems'), out = [], seen = {};
+    if (!box) return out;
+    var items = menu().sort(function (a, b) { return b.name.length - a.name.length; });
+    Array.prototype.slice.call(box.children).forEach(function (row) {
+      var text = (row.textContent || '').replace(/\s+/g, ' ').trim(), hit = null;
+      for (var i = 0; i < items.length; i++) {
+        if (text.toLowerCase().indexOf(items[i].name.toLowerCase()) > -1) { hit = items[i]; break; }
+      }
+      if (!hit) return;
+      var qty = 0, el = row.querySelector('[data-qty],.qty,.cart-qty,b,input');
+      if (el) qty = parseInt(el.value || el.getAttribute('data-qty') || el.textContent, 10);
+      if (!qty || isNaN(qty)) { var m = text.match(/[x×]\s*(\d+)|(\d+)\s*[x×]/i); qty = m ? parseInt(m[1] || m[2], 10) : 1; }
+      if (seen[hit.id]) { seen[hit.id].qty += qty; return; }
+      seen[hit.id] = { id: hit.id, name: hit.name, price: hit.price, qty: qty };
+      out.push(seen[hit.id]);
+    });
+    return out;
+  }
+
+  /* ---------- order link encode / decode ---------- */
+  function enc(obj) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function dec(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(s))));
+  }
+  function orderLink(o) {
+    var base = SITE_URL || (location.origin + location.pathname);
+    return base + '?order=' + enc(o);
+  }
+
+  /* ---------- open WhatsApp directly ---------- */
+  var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  function go(text) {
+    var q = 'phone=' + PHONE + '&text=' + encodeURIComponent(text);
+    if (IS_MOBILE) {
+      // Phone: open the WhatsApp app straight to the restaurant chat, in the same tab
+      var left = false, timer;
+      function gone() { left = true; clearTimeout(timer); }
+      document.addEventListener('visibilitychange', function () { if (document.hidden) gone(); });
+      window.addEventListener('pagehide', gone);
+      window.addEventListener('blur', gone);
+      window.location.href = 'whatsapp://send?' + q;
+      // if the app did not open (not installed), fall back to the normal WhatsApp link
+      timer = setTimeout(function () {
+        if (!left) window.location.href = 'https://api.whatsapp.com/send?' + q;
+      }, 1800);
+    } else {
+      // Computer: open WhatsApp Web chat directly
+      var w = null;
+      try { w = window.open('https://web.whatsapp.com/send?' + q, '_blank'); } catch (e) {}
+      if (!w) window.location.href = 'https://web.whatsapp.com/send?' + q;
+    }
+  }
+
+  function mode() {
+    var b = document.querySelector('.mode-btn.active');
+    return (b && b.getAttribute('data-mode')) || 'car';
+  }
+  function who() {
+    var m = mode(), name = val('customerName'), loc = val('locationNumber');
+    if (!name) { say('Please enter your name.'); return null; }
+    if (!loc) { say('Please enter your ' + (m === 'table' ? 'table number.' : 'car number.')); return null; }
+    return { m: m, label: m === 'table' ? 'Table' : 'Car', name: name, loc: loc };
+  }
+
+  function order() {
+    var c = cart();
+    if (!c.length) return say('Please add at least one item first.');
+    var w = who(); if (!w) return;
+    var note = val('customerNote'), total = 0;
+    var lines = c.map(function (x, i) {
+      total += x.price * x.qty;
+      return (i + 1) + '. ' + x.name + ' x' + x.qty + ' - ' + money(x.price * x.qty);
+    });
+    var link = orderLink({
+      m: w.m, n: w.name, l: w.loc, t: note,
+      i: c.map(function (x) { return [x.id, x.qty]; })
+    });
+    go('New Order - Namaskar\nService: ' + (w.m === 'table' ? 'Table order' : 'Car order') +
+       '\nName: ' + w.name + '\n' + w.label + ' number: ' + w.loc + '\n\n' + lines.join('\n') +
+       '\n\nTotal: ' + money(total) + (note ? '\n\nNote: ' + note : '') +
+       '\n\nView full order with photos:\n' + link);
+  }
+  function service(kind) {
+    var w = who(); if (!w) return;
+    go((kind === 'bill' ? 'Bill request' : 'Waiter call') + ' - Namaskar\n' + w.label + ' number: ' + w.loc +
+       '\nName: ' + w.name + '\n' + (kind === 'bill' ? 'Please bring the bill.' : 'Please send a waiter.'));
+  }
+
+  function handler(e) {
+    var t = e.target && e.target.closest ? e.target.closest('#submitOrder,#dockSubmit,#waiterCall,#billRequest,#contactWhatsApp') : null;
+    if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (t.id === 'submitOrder' || t.id === 'dockSubmit') order();
+    else if (t.id === 'waiterCall') service('waiter');
+    else if (t.id === 'billRequest') service('bill');
+    else go('Hello Namaskar, I have a question.');
+  }
+  window.addEventListener('click', handler, true);
+
+  /* ---------- receipt page (opens when the link has ?order=...) ---------- */
+  function el(tag, css, text) {
+    var n = document.createElement(tag);
+    if (css) n.style.cssText = css;
+    if (text != null) n.textContent = text;      // textContent = safe, no HTML injection
+    return n;
+  }
+  function showReceipt(o) {
+    var list = menu(), total = 0;
+    var wrap = el('div', 'position:fixed;inset:0;z-index:99999;background:#f6f1e7;overflow:auto;' +
+      'font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16372c;-webkit-overflow-scrolling:touch');
+    var box = el('div', 'max-width:560px;margin:0 auto;padding:18px 16px 40px');
+    box.appendChild(el('h1', 'margin:0 0 4px;font-size:24px', 'Namaskar - Order'));
+    box.appendChild(el('p', 'margin:0 0 16px;opacity:.7;font-size:14px', 'Indian Restaurant'));
+
+    var info = el('div', 'background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;line-height:1.7');
+    var isTable = o.m === 'table';
+    [['Service', isTable ? 'Table order' : 'Car order'],
+     ['Name', o.n || '-'],
+     [isTable ? 'Table number' : 'Car number', o.l || '-']].forEach(function (r) {
+      var row = el('div', 'display:flex;justify-content:space-between;gap:12px');
+      row.appendChild(el('span', 'opacity:.65', r[0]));
+      row.appendChild(el('strong', 'text-align:right;word-break:break-word', r[1]));
+      info.appendChild(row);
+    });
+    box.appendChild(info);
+
+    (o.i || []).forEach(function (pair) {
+      var item = byId(list, pair[0]); var qty = parseInt(pair[1], 10);
+      if (!item || !qty || qty < 1 || qty > 99) return;
+      var sub = item.price * qty; total += sub;
+      var card = el('div', 'display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:10px');
+      if (item.img) {
+        var im = el('img', 'width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none;background:#eee');
+        im.onerror = function () {          // missing / broken photo -> show a plate icon
+          var ph = el('div', 'width:84px;height:84px;border-radius:10px;flex:none;background:#eee;display:flex;align-items:center;justify-content:center;font-size:32px', '🍛');
+          if (im.parentNode) im.parentNode.replaceChild(ph, im);
+        };
+        im.src = item.img; im.alt = item.name; card.appendChild(im);
+      } else {
+        card.appendChild(el('div', 'width:84px;height:84px;border-radius:10px;flex:none;background:#eee;display:flex;align-items:center;justify-content:center;font-size:32px', '🍛'));
+      }
+      var mid = el('div', 'flex:1;min-width:0');
+      mid.appendChild(el('div', 'font-weight:700;font-size:16px', item.name));
+      if (item.ar) mid.appendChild(el('div', 'opacity:.65;font-size:14px', item.ar));
+      mid.appendChild(el('div', 'margin-top:4px;font-size:14px', 'Qty: ' + qty + '  x  ' + money(item.price)));
+      card.appendChild(mid);
+      card.appendChild(el('strong', 'white-space:nowrap', money(sub)));
+      box.appendChild(card);
+    });
+
+    var tot = el('div', 'display:flex;justify-content:space-between;background:#16372c;color:#fff;border-radius:14px;padding:14px 16px;font-size:18px;margin-top:6px');
+    tot.appendChild(el('span', '', 'Order total'));
+    tot.appendChild(el('strong', '', money(total)));
+    box.appendChild(tot);
+
+    if (o.t) {
+      var nb = el('div', 'background:#fff;border-radius:14px;padding:12px 16px;margin-top:12px');
+      nb.appendChild(el('div', 'opacity:.65;font-size:13px;margin-bottom:4px', 'Customer message'));
+      nb.appendChild(el('div', 'word-break:break-word', String(o.t)));
+      box.appendChild(nb);
+    }
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+    document.title = 'Namaskar | Order';
+  }
+  function checkReceipt() {
+    try {
+      var q = new URLSearchParams(location.search).get('order');
+      if (q) showReceipt(dec(q));
+    } catch (e) { console.error('[order-fix] bad order link', e); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkReceipt);
+  else checkReceipt();
+})();
+</script>
+	
+</body>
+	
+</html>
