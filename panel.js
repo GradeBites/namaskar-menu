@@ -73,16 +73,18 @@ function renderRows(){
 }
 $("searchMenu").oninput=renderRows;
 for(const [id,name] of Object.entries(categories)){$("itemCategory").append(new Option(name,id));}
-function edit(r){editing=r?.product_id??null;$("editTitle").textContent=r?"Edit "+r.name:"Add menu item";$("itemName").value=r?.name||"";$("itemArabic").value=r?.arabic||"";$("itemCategory").value=r?.category||"starters";$("itemPrice").value=r?.price??"";$("itemImage").value=r?.image||"";$("itemAvailable").checked=r?.available??true;$("editForm").hidden=false;$("editForm").scrollIntoView({behavior:"smooth",block:"start"});}
+function edit(r){if($("itemPhoto"))$("itemPhoto").value="";editing=r?.product_id??null;$("editTitle").textContent=r?"Edit "+r.name:"Add menu item";$("itemName").value=r?.name||"";$("itemArabic").value=r?.arabic||"";$("itemCategory").value=r?.category||"starters";$("itemPrice").value=r?.price??"";$("itemImage").value=r?.image||"";$("itemAvailable").checked=r?.available??true;$("editForm").hidden=false;$("editForm").scrollIntoView({behavior:"smooth",block:"start"});}
 $("newItem").onclick=()=>edit(null);$("cancelEdit").onclick=()=>{$("editForm").hidden=true;editing=null;};
-$("editForm").onsubmit=e=>{e.preventDefault();checked(async()=>{
- const activeBranch=branch, activeId=editing, image=$("itemImage").value.trim();if(image&&!/^(pictures\/[^<>]+|https:\/\/[^<>]+)$/i.test(image))throw Error("Use a pictures/ path or HTTPS URL.");
+$("editForm").onsubmit=e=>{e.preventDefault();const saveButton=$("editForm").querySelector("button[type=submit]");if(saveButton.disabled)return;saveButton.disabled=true;checked(async()=>{
+ const activeBranch=branch, activeId=editing; let image=$("itemImage").value.trim(); const photo=$("itemPhoto")?.files[0];if(image&&!/^(pictures\/[^<>]+|https:\/\/[^<>]+)$/i.test(image))throw Error("Use a pictures/ path or HTTPS URL.");
  const record={branch:activeBranch,name:$("itemName").value.trim(),arabic:$("itemArabic").value.trim(),category:$("itemCategory").value,price:Number($("itemPrice").value).toFixed(3),image,available:$("itemAvailable").checked};
  if(!record.name||!record.arabic)throw Error("Enter both item names.");
+ if(photo){status("Uploading photo…");record.image=await client.uploadPhoto(activeBranch,photo);}
+
  if(activeId!==null){const {branch:ignored,...changes}=record;const updated=await client.api("namaskar_menu_items","branch=eq."+activeBranch+"&product_id=eq."+activeId,{method:"PATCH",body:changes,staff:true,prefer:"return=representation"});if(!updated?.length)throw Error("No item updated. Check access and refresh.");}
  else await client.api("namaskar_menu_items","",{method:"POST",body:record,staff:true,prefer:"return=representation"});
  $("editForm").hidden=true;editing=null;await loadBranch();status("Menu item saved.",true);
-});};
+}).finally(()=>{saveButton.disabled=false;});};
 $("settingsForm").onsubmit=e=>{e.preventDefault();checked(async()=>{const number=$("whatsapp").value.replace(/\D/g,"");if(!/^[1-9]\d{7,14}$/.test(number))throw Error("Enter a valid international number.");const saved=await client.api("namaskar_branches","id=eq."+branch,{method:"PATCH",body:{whatsapp:number},staff:true,prefer:"return=representation"});if(!saved?.length)throw Error("No branch updated. Check your access.");status("Branch WhatsApp number saved.",true);});};
 async function loadStaff(){
  const records=await client.api("namaskar_staff","order=email.asc",{staff:true}),root=$("staffRows");root.replaceChildren();
