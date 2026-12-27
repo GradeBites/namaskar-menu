@@ -34,5 +34,15 @@
   async function signOut(){try{if(session)await request("/auth/v1/logout",{method:"POST",staff:true});}finally{save(null);}}
   const api=(table,query="",options={})=>request("/rest/v1/"+table+(query?"?"+query:""),options);
   const rpc=(name,body,staff=false)=>request("/rest/v1/rpc/"+name,{method:"POST",body,staff});
-  window.NamaskarBackend={configured,api,rpc,signIn,signOut,get session(){return session;},refresh};
+  async function uploadPhoto(branch,file){
+    if(!['sohar','muscat-hills'].includes(branch))throw Error('Invalid branch.');
+    const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];
+    if(!ext||file.size>5242880||!file.size)throw Error('Choose a JPG, PNG or WebP image up to 5 MB.');
+    await refresh();
+    const path=branch+'/'+crypto.randomUUID()+'.'+ext;
+    const res=await fetch(base+'/storage/v1/object/namaskar-menu-photos/'+path,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+session.access_token,'Content-Type':file.type,'x-upsert':'false'},body:file});
+    if(!res.ok)throw Error('Photo upload failed: '+res.status);
+    return base+'/storage/v1/object/public/namaskar-menu-photos/'+path;
+  }
+  window.NamaskarBackend={uploadPhoto,configured,api,rpc,signIn,signOut,get session(){return session;},refresh};
 })();
