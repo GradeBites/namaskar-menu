@@ -7,13 +7,13 @@ function render(){
  root.replaceChildren();
  try{
   const d=decode(new URLSearchParams(location.search).get("o"));
-  if(!Array.isArray(d)||d.length!==4||d[0]!==1||!Number.isFinite(d[1])||!["car","table"].includes(d[2])||!Array.isArray(d[3])||!d[3].length||d[3].length>MENU.length)throw Error("Invalid order");
-  const [,time,mode,rows]=d;const date=new Date(time);if(!Number.isFinite(date.getTime()))throw Error("Invalid date");
+  if(!Array.isArray(d)||![4,5].includes(d.length)||d[0]!==1||!Number.isFinite(d[1])||!["car","table"].includes(d[2])||!Array.isArray(d[3])||!d[3].length||d[3].length>MENU.length)throw Error("Invalid order");
+  const [,time,mode,rows,branch]=d;const date=new Date(time);if(!Number.isFinite(date.getTime()))throw Error("Invalid date");
   const seen=new Set(),ordered=rows.map(row=>{if(!Array.isArray(row)||row.length!==3)throw Error("Invalid item");const [id,q,p]=row,item=MENU.find(x=>x.id===id);if(!item||seen.has(id)||!Number.isSafeInteger(q)||q<1||q>999||!Number.isSafeInteger(p)||p<0||p>100000000)throw Error("Invalid item");seen.add(id);return {item,q,p};});
   let details=null;try{const v=decode(new URLSearchParams(location.hash.slice(1)).get("d"));if(Array.isArray(v)&&v.length>=3&&v.slice(0,3).every(x=>typeof x==="string"))details=v.slice(0,3);}catch(e){}
   if(CONFIG.demoMode)root.append(E("p","notice","Design preview · Sample menu and prices. No live order."));
   const meta=E("div","receipt-panel receipt-meta");
-  for(const [title,value] of [["Customer",details?.[0]||"Not included"],["Service",mode==="car"?"Car order":"Table order"],[mode==="car"?"Car / plate number":"Table number",details?.[1]||"Not included"],["Time (Oman)",date.toLocaleString("en-GB",{timeZone:"Asia/Muscat",dateStyle:"medium",timeStyle:"short"})]]){
+  for(const [title,value] of [["Customer",details?.[0]||"Not included"],["Branch",branch==="sohar"?"Sohar":branch==="muscat-hills"?"Muscat Hills":"Not included"],["Service",mode==="car"?"Car order":"Table order"],[mode==="car"?"Car / plate number":"Table number",details?.[1]||"Not included"],["Time (Oman)",date.toLocaleString("en-GB",{timeZone:"Asia/Muscat",dateStyle:"medium",timeStyle:"short"})]]){
    const el=E("div");el.append(E("small","",title),E("strong","",value));meta.append(el);
   }
   root.append(meta);
@@ -32,14 +32,12 @@ function render(){
 async function initializeReceipt(){
  root.replaceChildren(E("p","receipt-panel","Loading order details…"));
  try{
-  if(location.protocol==="file:"){
-   const value=decode(new URLSearchParams(location.hash.slice(1)).get("d"));
-   if(!Array.isArray(value)||!Array.isArray(value[3]))throw Error("Missing local preview data");
-   MENU=value[3].filter(item=>item&&Number.isSafeInteger(item.id)&&typeof item.name==="string"&&typeof item.ar==="string");
-   if(!MENU.length)throw Error("No local items");
-  }else{
-   await loadPublishedCatalogue();
-  }
+  let snapshot=null;try{const value=decode(new URLSearchParams(location.hash.slice(1)).get("d"));if(Array.isArray(value)&&Array.isArray(value[3]))snapshot=value[3];}catch{}
+  if(snapshot){
+   MENU=snapshot.filter(item=>item&&Number.isSafeInteger(item.id)&&typeof item.name==="string"&&typeof item.ar==="string").map(item=>({...item,image:/^(pictures\/[^<>]+|https:\/\/[^<>]+)$/i.test(item.image||"")?item.image:""}));
+   if(!MENU.length)throw Error("No saved items");
+  }else if(location.protocol==="file:")throw Error("Missing local preview data");
+  else await loadPublishedCatalogue();
   render();
  }catch(e){
   root.replaceChildren(E("p","receipt-panel","Could not load the menu for this order. Open the published website or test with VS Code Live Server, and ask for a fresh order link."));
