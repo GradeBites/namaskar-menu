@@ -194,3 +194,10 @@ html[dir="rtl"] .footer-inner {
 @media (max-width: 600px) {
   #locList { grid-template-columns: 1fr; gap: 12px; }
 }
+
+/* Branch-specific menu selector, matched to the existing brand. */
+.branch-picker{display:flex;align-items:center;gap:12px;margin:0 0 17px;padding:12px 14px;background:#fffdf7;border:1px solid var(--line);border-radius:10px}
+.branch-picker .field-label{margin:0;flex:1;font-weight:700;color:var(--green)}
+.branch-picker select{width:min(55%,230px);font-weight:700}
+.branch-order{font-size:13px;color:var(--green);font-weight:700;margin:0 0 10px}
+#liveMenuStatus{font-size:13px;color:var(--rust);margin:8px 0}

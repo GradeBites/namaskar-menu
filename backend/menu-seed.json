@@ -1,0 +1,1942 @@
+[
+  {
+    "branch": "sohar",
+    "product_id": 37,
+    "category": "salads",
+    "name": "Bhelpuri Chat",
+    "arabic": "تشات بهلبوري",
+    "price": "2.500",
+    "image": "pictures/BHELPURI CHAT.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 37,
+    "category": "salads",
+    "name": "Bhelpuri Chat",
+    "arabic": "تشات بهلبوري",
+    "price": "2.500",
+    "image": "pictures/BHELPURI CHAT.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 81,
+    "category": "salads",
+    "name": "Samosa Chaat",
+    "arabic": "سمبوسة شات",
+    "price": "2.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 81,
+    "category": "salads",
+    "name": "Samosa Chaat",
+    "arabic": "سمبوسة شات",
+    "price": "2.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 39,
+    "category": "salads",
+    "name": "Potato Chat",
+    "arabic": "تشات البطاطس",
+    "price": "2.500",
+    "image": "pictures/POTATO CHAT.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 39,
+    "category": "salads",
+    "name": "Potato Chat",
+    "arabic": "تشات البطاطس",
+    "price": "2.500",
+    "image": "pictures/POTATO CHAT.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 31,
+    "category": "salads",
+    "name": "Salad Chat",
+    "arabic": "تشات سلطة",
+    "price": "3.500",
+    "image": "pictures/SALAD CHAT.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 31,
+    "category": "salads",
+    "name": "Salad Chat",
+    "arabic": "تشات سلطة",
+    "price": "3.500",
+    "image": "pictures/SALAD CHAT.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 38,
+    "category": "salads",
+    "name": "Pani Puri",
+    "arabic": "باني بوري",
+    "price": "1.000",
+    "image": "pictures/PANI PURI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 38,
+    "category": "salads",
+    "name": "Pani Puri",
+    "arabic": "باني بوري",
+    "price": "1.000",
+    "image": "pictures/PANI PURI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 32,
+    "category": "salads",
+    "name": "Special Salad",
+    "arabic": "سلطة خاصة",
+    "price": "2.500",
+    "image": "pictures/special-salad.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 32,
+    "category": "salads",
+    "name": "Special Salad",
+    "arabic": "سلطة خاصة",
+    "price": "2.500",
+    "image": "pictures/special-salad.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 82,
+    "category": "salads",
+    "name": "Samosa Salad",
+    "arabic": "سلطة السمبوسة",
+    "price": "2.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 82,
+    "category": "salads",
+    "name": "Samosa Salad",
+    "arabic": "سلطة السمبوسة",
+    "price": "2.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 24,
+    "category": "starters",
+    "name": "Paratha Volcano",
+    "arabic": "باراتا فولكانو",
+    "price": "3.000",
+    "image": "pictures/PARATHA VOLCANO.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 24,
+    "category": "starters",
+    "name": "Paratha Volcano",
+    "arabic": "باراتا فولكانو",
+    "price": "3.000",
+    "image": "pictures/PARATHA VOLCANO.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 25,
+    "category": "starters",
+    "name": "Nimbu Jhinga",
+    "arabic": "نيمبو جينجا",
+    "price": "5.500",
+    "image": "pictures/NIMBU JINGA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 25,
+    "category": "starters",
+    "name": "Nimbu Jhinga",
+    "arabic": "نيمبو جينجا",
+    "price": "5.500",
+    "image": "pictures/NIMBU JINGA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 26,
+    "category": "starters",
+    "name": "Chicken Tikka (Regular)",
+    "arabic": "دجاج تيكا",
+    "price": "3.500",
+    "image": "pictures/CHICKEN TIKKA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 26,
+    "category": "starters",
+    "name": "Chicken Tikka (Regular)",
+    "arabic": "دجاج تيكا",
+    "price": "3.500",
+    "image": "pictures/CHICKEN TIKKA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 28,
+    "category": "starters",
+    "name": "Mumbai Jhinga",
+    "arabic": "مومباي جينجا",
+    "price": "4.500",
+    "image": "pictures/MUMBAI JINGA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 28,
+    "category": "starters",
+    "name": "Mumbai Jhinga",
+    "arabic": "مومباي جينجا",
+    "price": "4.500",
+    "image": "pictures/MUMBAI JINGA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 29,
+    "category": "starters",
+    "name": "Saffron Prawns",
+    "arabic": "روبيان بالزعفران",
+    "price": "4.500",
+    "image": "pictures/SAFFRON PRAWNS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 29,
+    "category": "starters",
+    "name": "Saffron Prawns",
+    "arabic": "روبيان بالزعفران",
+    "price": "4.500",
+    "image": "pictures/SAFFRON PRAWNS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 33,
+    "category": "starters",
+    "name": "Dynamite Prawns",
+    "arabic": "روبيان ديناميت",
+    "price": "4.200",
+    "image": "pictures/DYNAMITE SHRIMPS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 33,
+    "category": "starters",
+    "name": "Dynamite Prawns",
+    "arabic": "روبيان ديناميت",
+    "price": "4.200",
+    "image": "pictures/DYNAMITE SHRIMPS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 35,
+    "category": "starters",
+    "name": "Chicken Tacos",
+    "arabic": "تاكو دجاج",
+    "price": "2.900",
+    "image": "pictures/CHICKEN TACCOS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 35,
+    "category": "starters",
+    "name": "Chicken Tacos",
+    "arabic": "تاكو دجاج",
+    "price": "2.900",
+    "image": "pictures/CHICKEN TACCOS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 34,
+    "category": "starters",
+    "name": "Tandoori Cheese Lobster",
+    "arabic": "لوبستر تندوري بالجبن",
+    "price": "11.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 34,
+    "category": "starters",
+    "name": "Tandoori Cheese Lobster",
+    "arabic": "لوبستر تندوري بالجبن",
+    "price": "11.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 36,
+    "category": "starters",
+    "name": "Mozzarella Chicken Tikka",
+    "arabic": "دجاج تيكا موزاريلا",
+    "price": "4.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 36,
+    "category": "starters",
+    "name": "Mozzarella Chicken Tikka",
+    "arabic": "دجاج تيكا موزاريلا",
+    "price": "4.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 83,
+    "category": "starters",
+    "name": "Chicken Malai Tikka",
+    "arabic": "دجاج مالاي تيكا",
+    "price": "3.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 84,
+    "category": "starters",
+    "name": "Chicken Nawabi Kebab",
+    "arabic": "كباب دجاج نواب",
+    "price": "3.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 84,
+    "category": "starters",
+    "name": "Chicken Nawabi Kebab",
+    "arabic": "كباب دجاج نواب",
+    "price": "3.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 30,
+    "category": "starters",
+    "name": "Chicken Samosa",
+    "arabic": "سمبوسة دجاج",
+    "price": "2.500",
+    "image": "pictures/CHICKEN SAMBUSA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 30,
+    "category": "starters",
+    "name": "Chicken Samosa",
+    "arabic": "سمبوسة دجاج",
+    "price": "2.500",
+    "image": "pictures/CHICKEN SAMBUSA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 85,
+    "category": "starters",
+    "name": "Tandoori Chicken (Full)",
+    "arabic": "دجاج تندوري كامل",
+    "price": "3.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 85,
+    "category": "starters",
+    "name": "Tandoori Chicken (Full)",
+    "arabic": "دجاج تندوري كامل",
+    "price": "3.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 86,
+    "category": "starters",
+    "name": "Tandoori Chicken (Half)",
+    "arabic": "دجاج تندوري نصف",
+    "price": "2.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 86,
+    "category": "starters",
+    "name": "Tandoori Chicken (Half)",
+    "arabic": "دجاج تندوري نصف",
+    "price": "2.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 87,
+    "category": "starters",
+    "name": "Tandoori Shrimp",
+    "arabic": "روبيان تندوري",
+    "price": "4.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 87,
+    "category": "starters",
+    "name": "Tandoori Shrimp",
+    "arabic": "روبيان تندوري",
+    "price": "4.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 88,
+    "category": "starters",
+    "name": "Kunaffa Shrimp",
+    "arabic": "كنافة بالروبيان",
+    "price": "3.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 27,
+    "category": "starters",
+    "name": "Cheese Ball",
+    "arabic": "كرة الجبن",
+    "price": "2.800",
+    "image": "pictures/CHEESE BALL.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 27,
+    "category": "starters",
+    "name": "Cheese Ball",
+    "arabic": "كرة الجبن",
+    "price": "2.800",
+    "image": "pictures/CHEESE BALL.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 40,
+    "category": "starters",
+    "name": "Paneer Tikka (Regular)",
+    "arabic": "بانير تيكا",
+    "price": "2.900",
+    "image": "pictures/PANEER TIKKA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 40,
+    "category": "starters",
+    "name": "Paneer Tikka (Regular)",
+    "arabic": "بانير تيكا",
+    "price": "2.900",
+    "image": "pictures/PANEER TIKKA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 89,
+    "category": "starters",
+    "name": "Paneer Tikka (Achari)",
+    "arabic": "بانير تيكا أتــشاري",
+    "price": "2.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 90,
+    "category": "starters",
+    "name": "Paneer Tikka (Pahari)",
+    "arabic": "بانير تيكا باهاري",
+    "price": "2.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 91,
+    "category": "starters",
+    "name": "Paneer Tikka (Malai)",
+    "arabic": "بانير تيكا مالاي",
+    "price": "2.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 92,
+    "category": "starters",
+    "name": "Veg Samosa",
+    "arabic": "سمبوسة نباتية",
+    "price": "1.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 92,
+    "category": "starters",
+    "name": "Veg Samosa",
+    "arabic": "سمبوسة نباتية",
+    "price": "1.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 71,
+    "category": "starters",
+    "name": "French Fries",
+    "arabic": "بطاطس مقلية",
+    "price": "1.200",
+    "image": "pictures/FRENCH FRIES.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 71,
+    "category": "starters",
+    "name": "French Fries",
+    "arabic": "بطاطس مقلية",
+    "price": "1.200",
+    "image": "pictures/FRENCH FRIES.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 93,
+    "category": "starters",
+    "name": "Onion Bhajia",
+    "arabic": "بصل باجي",
+    "price": "1.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 2,
+    "category": "main",
+    "name": "Butter Chicken",
+    "arabic": "دجاج بالزبدة",
+    "price": "3.500",
+    "image": "pictures/BUTTER CHICKEN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 2,
+    "category": "main",
+    "name": "Butter Chicken",
+    "arabic": "دجاج بالزبدة",
+    "price": "3.500",
+    "image": "pictures/BUTTER CHICKEN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 11,
+    "category": "main",
+    "name": "Chicken Tikka Masala",
+    "arabic": "دجاج تيكا ماسالا",
+    "price": "3.500",
+    "image": "pictures/CHICKEN TIKKA MASALA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 11,
+    "category": "main",
+    "name": "Chicken Tikka Masala",
+    "arabic": "دجاج تيكا ماسالا",
+    "price": "3.500",
+    "image": "pictures/CHICKEN TIKKA MASALA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 12,
+    "category": "main",
+    "name": "Chicken Tawa",
+    "arabic": "تاوة دجاج",
+    "price": "3.500",
+    "image": "pictures/CHICKEN TAWA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 12,
+    "category": "main",
+    "name": "Chicken Tawa",
+    "arabic": "تاوة دجاج",
+    "price": "3.500",
+    "image": "pictures/CHICKEN TAWA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 13,
+    "category": "main",
+    "name": "Bhuna Mutton",
+    "arabic": "بهونا لحم ضأن",
+    "price": "4.000",
+    "image": "pictures/BHUNA MUTTON.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 13,
+    "category": "main",
+    "name": "Bhuna Mutton",
+    "arabic": "بهونا لحم ضأن",
+    "price": "4.000",
+    "image": "pictures/BHUNA MUTTON.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 14,
+    "category": "main",
+    "name": "Mutton Tawa",
+    "arabic": "لحم ضأن تاوا",
+    "price": "4.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 14,
+    "category": "main",
+    "name": "Mutton Tawa",
+    "arabic": "لحم ضأن تاوا",
+    "price": "4.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 16,
+    "category": "main",
+    "name": "Prawns Masala",
+    "arabic": "روبيان ماسالا",
+    "price": "4.500",
+    "image": "pictures/PRAWNS MASALA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 16,
+    "category": "main",
+    "name": "Prawns Masala",
+    "arabic": "روبيان ماسالا",
+    "price": "4.500",
+    "image": "pictures/PRAWNS MASALA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 17,
+    "category": "main",
+    "name": "Kolkatta Shrimp",
+    "arabic": "روبيان كولكاتا",
+    "price": "4.500",
+    "image": "pictures/KOLKATA SHRIMPS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 17,
+    "category": "main",
+    "name": "Kolkatta Shrimp",
+    "arabic": "روبيان كولكاتا",
+    "price": "4.500",
+    "image": "pictures/KOLKATA SHRIMPS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 94,
+    "category": "main",
+    "name": "Fish Masala",
+    "arabic": "سمك ماسالا",
+    "price": "3.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 15,
+    "category": "main",
+    "name": "Chicken Sizzler",
+    "arabic": "دجاج سيزلر",
+    "price": "4.500",
+    "image": "pictures/chicken-sizzler.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 15,
+    "category": "main",
+    "name": "Chicken Sizzler",
+    "arabic": "دجاج سيزلر",
+    "price": "4.500",
+    "image": "pictures/chicken-sizzler.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 18,
+    "category": "main",
+    "name": "Prawns Sizzler",
+    "arabic": "روبيان سيزلر",
+    "price": "5.200",
+    "image": "pictures/prawns-sizzler.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 18,
+    "category": "main",
+    "name": "Prawns Sizzler",
+    "arabic": "روبيان سيزلر",
+    "price": "5.200",
+    "image": "pictures/prawns-sizzler.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 95,
+    "category": "main",
+    "name": "Paneer Sizzler",
+    "arabic": "بانير سيزلر",
+    "price": "4.000",
+    "image": "pictures/PANEER SIZZLER.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 95,
+    "category": "main",
+    "name": "Paneer Sizzler",
+    "arabic": "بانير سيزلر",
+    "price": "4.000",
+    "image": "pictures/PANEER SIZZLER.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 20,
+    "category": "main",
+    "name": "Paneer Tikka Masala",
+    "arabic": "بانير تيكا ماسالا",
+    "price": "3.500",
+    "image": "pictures/PANEER TIKKA MASALA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 20,
+    "category": "main",
+    "name": "Paneer Tikka Masala",
+    "arabic": "بانير تيكا ماسالا",
+    "price": "3.500",
+    "image": "pictures/PANEER TIKKA MASALA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 80,
+    "category": "main",
+    "name": "Paneer Makhani",
+    "arabic": "بانير ماخاني",
+    "price": "3.200",
+    "image": "pictures/PANEER MAKHANI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 80,
+    "category": "main",
+    "name": "Paneer Makhani",
+    "arabic": "بانير ماخاني",
+    "price": "3.200",
+    "image": "pictures/PANEER MAKHANI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 96,
+    "category": "main",
+    "name": "Kadhai Paneer Spicy",
+    "arabic": "كاداي بانير سبايسي",
+    "price": "3.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 97,
+    "category": "main",
+    "name": "Palak Paneer",
+    "arabic": "بالاك بانير",
+    "price": "3.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 19,
+    "category": "main",
+    "name": "Mix Veg Kolhapuri",
+    "arabic": "مزيج الخضار كولهابوري",
+    "price": "3.000",
+    "image": "pictures/MIX VEG KOLHAPURI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 19,
+    "category": "main",
+    "name": "Mix Veg Kolhapuri",
+    "arabic": "مزيج الخضار كولهابوري",
+    "price": "3.000",
+    "image": "pictures/MIX VEG KOLHAPURI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 98,
+    "category": "main",
+    "name": "Diwani Handi",
+    "arabic": "ديواني هاندي",
+    "price": "3.400",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 99,
+    "category": "main",
+    "name": "Dal Makhani",
+    "arabic": "دال ماخاني",
+    "price": "2.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 99,
+    "category": "main",
+    "name": "Dal Makhani",
+    "arabic": "دال ماخاني",
+    "price": "2.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 79,
+    "category": "main",
+    "name": "Yellow Dal Tadka",
+    "arabic": "دال تادكا الأصفر",
+    "price": "2.500",
+    "image": "pictures/yellow-dal-tadka.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 79,
+    "category": "main",
+    "name": "Yellow Dal Tadka",
+    "arabic": "دال تادكا الأصفر",
+    "price": "2.500",
+    "image": "pictures/yellow-dal-tadka.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 1,
+    "category": "biryani",
+    "name": "Chicken Biryani",
+    "arabic": "برياني دجاج",
+    "price": "2.900",
+    "image": "pictures/chicken-biryani.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 1,
+    "category": "biryani",
+    "name": "Chicken Biryani",
+    "arabic": "برياني دجاج",
+    "price": "2.900",
+    "image": "pictures/chicken-biryani.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 7,
+    "category": "biryani",
+    "name": "Mutton Biryani",
+    "arabic": "برياني لحم ضأن",
+    "price": "3.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 7,
+    "category": "biryani",
+    "name": "Mutton Biryani",
+    "arabic": "برياني لحم ضأن",
+    "price": "3.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 8,
+    "category": "biryani",
+    "name": "Prawns Biryani",
+    "arabic": "برياني روبيان",
+    "price": "3.900",
+    "image": "pictures/PRAWNS BIRIYANI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 8,
+    "category": "biryani",
+    "name": "Prawns Biryani",
+    "arabic": "برياني روبيان",
+    "price": "3.900",
+    "image": "pictures/PRAWNS BIRIYANI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 9,
+    "category": "biryani",
+    "name": "Lobster Biryani",
+    "arabic": "برياني لوبستر",
+    "price": "12.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 9,
+    "category": "biryani",
+    "name": "Lobster Biryani",
+    "arabic": "برياني لوبستر",
+    "price": "12.000",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 100,
+    "category": "biryani",
+    "name": "Fish Biryani",
+    "arabic": "برياني سمك",
+    "price": "3.200",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 10,
+    "category": "biryani",
+    "name": "Veg Biryani",
+    "arabic": "برياني خضار",
+    "price": "2.500",
+    "image": "pictures/VEG BIRIYANI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 10,
+    "category": "biryani",
+    "name": "Veg Biryani",
+    "arabic": "برياني خضار",
+    "price": "2.500",
+    "image": "pictures/VEG BIRIYANI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 21,
+    "category": "yoghurt",
+    "name": "Cucumber Raita",
+    "arabic": "رايتا الخيار",
+    "price": "1.200",
+    "image": "pictures/CUCUMBER RAITA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 21,
+    "category": "yoghurt",
+    "name": "Cucumber Raita",
+    "arabic": "رايتا الخيار",
+    "price": "1.200",
+    "image": "pictures/CUCUMBER RAITA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 22,
+    "category": "yoghurt",
+    "name": "Mix Raita",
+    "arabic": "رايتا مشكلة",
+    "price": "1.200",
+    "image": "pictures/MIX RAITA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 22,
+    "category": "yoghurt",
+    "name": "Mix Raita",
+    "arabic": "رايتا مشكلة",
+    "price": "1.200",
+    "image": "pictures/MIX RAITA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 23,
+    "category": "yoghurt",
+    "name": "Plain Yoghurt",
+    "arabic": "زبادي عادي",
+    "price": "0.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 23,
+    "category": "yoghurt",
+    "name": "Plain Yoghurt",
+    "arabic": "زبادي عادي",
+    "price": "0.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 61,
+    "category": "sides",
+    "name": "Biryani Rice",
+    "arabic": "أرز برياني",
+    "price": "2.000",
+    "image": "pictures/BIRIYANI RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 61,
+    "category": "sides",
+    "name": "Biryani Rice",
+    "arabic": "أرز برياني",
+    "price": "2.000",
+    "image": "pictures/BIRIYANI RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 62,
+    "category": "sides",
+    "name": "Steam Rice",
+    "arabic": "أرز بخاري",
+    "price": "1.200",
+    "image": "pictures/STEAMED RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 62,
+    "category": "sides",
+    "name": "Steam Rice",
+    "arabic": "أرز بخاري",
+    "price": "1.200",
+    "image": "pictures/STEAMED RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 63,
+    "category": "sides",
+    "name": "Jeera Rice",
+    "arabic": "جيرا رايس",
+    "price": "1.500",
+    "image": "pictures/JEERA RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 63,
+    "category": "sides",
+    "name": "Jeera Rice",
+    "arabic": "جيرا رايس",
+    "price": "1.500",
+    "image": "pictures/JEERA RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 64,
+    "category": "sides",
+    "name": "Saffron Rice",
+    "arabic": "أرز بالزعفران",
+    "price": "1.800",
+    "image": "pictures/SAFFRON RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 64,
+    "category": "sides",
+    "name": "Saffron Rice",
+    "arabic": "أرز بالزعفران",
+    "price": "1.800",
+    "image": "pictures/SAFFRON RICE.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 65,
+    "category": "sides",
+    "name": "Tandoori Roti",
+    "arabic": "خبز تندوري",
+    "price": "0.300",
+    "image": "pictures/ROTI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 65,
+    "category": "sides",
+    "name": "Tandoori Roti",
+    "arabic": "خبز تندوري",
+    "price": "0.300",
+    "image": "pictures/ROTI.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 67,
+    "category": "sides",
+    "name": "Naan",
+    "arabic": "نان",
+    "price": "0.300",
+    "image": "pictures/NAAN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 67,
+    "category": "sides",
+    "name": "Naan",
+    "arabic": "نان",
+    "price": "0.300",
+    "image": "pictures/NAAN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 68,
+    "category": "sides",
+    "name": "Butter Naan",
+    "arabic": "زبدة نان",
+    "price": "0.400",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 68,
+    "category": "sides",
+    "name": "Butter Naan",
+    "arabic": "زبدة نان",
+    "price": "0.400",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 69,
+    "category": "sides",
+    "name": "Cheese Naan",
+    "arabic": "جبن نان",
+    "price": "1.000",
+    "image": "pictures/CHEESE NAAN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 69,
+    "category": "sides",
+    "name": "Cheese Naan",
+    "arabic": "جبن نان",
+    "price": "1.000",
+    "image": "pictures/CHEESE NAAN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 5,
+    "category": "sides",
+    "name": "Garlic Naan",
+    "arabic": "نان بالثوم",
+    "price": "0.600",
+    "image": "pictures/GARLIC NAAN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 5,
+    "category": "sides",
+    "name": "Garlic Naan",
+    "arabic": "نان بالثوم",
+    "price": "0.600",
+    "image": "pictures/GARLIC NAAN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 66,
+    "category": "sides",
+    "name": "Laccha Paratha",
+    "arabic": "لاتشا باراتا",
+    "price": "0.300",
+    "image": "pictures/PARATHA LACHHA'.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 66,
+    "category": "sides",
+    "name": "Laccha Paratha",
+    "arabic": "لاتشا باراتا",
+    "price": "0.300",
+    "image": "pictures/PARATHA LACHHA'.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 70,
+    "category": "sides",
+    "name": "Aloo Paratha",
+    "arabic": "ألو باراتا",
+    "price": "1.200",
+    "image": "pictures/ALOO PARATHA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 70,
+    "category": "sides",
+    "name": "Aloo Paratha",
+    "arabic": "ألو باراتا",
+    "price": "1.200",
+    "image": "pictures/ALOO PARATHA.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 101,
+    "category": "sides",
+    "name": "Malabari Paratha",
+    "arabic": "مالاباري باراتا",
+    "price": "0.200",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 102,
+    "category": "dessert",
+    "name": "Rasmalai",
+    "arabic": "رسملاي",
+    "price": "1.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 103,
+    "category": "dessert",
+    "name": "Gulab Jamun",
+    "arabic": "جولاب جامون",
+    "price": "1.200",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 103,
+    "category": "dessert",
+    "name": "Gulab Jamun",
+    "arabic": "جولاب جامون",
+    "price": "1.200",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 76,
+    "category": "dessert",
+    "name": "Special Gulab Jamun",
+    "arabic": "جولاب جامون خاص",
+    "price": "3.500",
+    "image": "pictures/SPECIAL GULAB JAMUN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 76,
+    "category": "dessert",
+    "name": "Special Gulab Jamun",
+    "arabic": "جولاب جامون خاص",
+    "price": "3.500",
+    "image": "pictures/SPECIAL GULAB JAMUN.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 78,
+    "category": "dessert",
+    "name": "Carrot Halwa",
+    "arabic": "حلوة الجزر",
+    "price": "2.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 104,
+    "category": "dessert",
+    "name": "Coconut Ice Cream",
+    "arabic": "آيس كريم جوز الهند",
+    "price": "2.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 104,
+    "category": "dessert",
+    "name": "Coconut Ice Cream",
+    "arabic": "آيس كريم جوز الهند",
+    "price": "2.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 41,
+    "category": "drinks",
+    "name": "Classic Mojito",
+    "arabic": "موهيتو كلاسيكي",
+    "price": "1.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 42,
+    "category": "drinks",
+    "name": "Strawberry Mojito",
+    "arabic": "موهيتو فراولة",
+    "price": "1.800",
+    "image": "pictures/strawberry-mojito.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 42,
+    "category": "drinks",
+    "name": "Strawberry Mojito",
+    "arabic": "موهيتو فراولة",
+    "price": "1.800",
+    "image": "pictures/strawberry-mojito.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 43,
+    "category": "drinks",
+    "name": "Vimto Mojito",
+    "arabic": "موهيتو فيمتو",
+    "price": "1.500",
+    "image": "pictures/vimto-mojito.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 43,
+    "category": "drinks",
+    "name": "Vimto Mojito",
+    "arabic": "موهيتو فيمتو",
+    "price": "1.500",
+    "image": "pictures/vimto-mojito.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 44,
+    "category": "drinks",
+    "name": "Passion Fruit Mojito",
+    "arabic": "موهيتو باشن فروت",
+    "price": "2.500",
+    "image": "pictures/passionfruit-mojito.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 44,
+    "category": "drinks",
+    "name": "Passion Fruit Mojito",
+    "arabic": "موهيتو باشن فروت",
+    "price": "2.500",
+    "image": "pictures/passionfruit-mojito.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 50,
+    "category": "drinks",
+    "name": "Fresh Orange Juice",
+    "arabic": "عصير برتقال طازج",
+    "price": "1.500",
+    "image": "pictures/fresh-orange-juice.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 50,
+    "category": "drinks",
+    "name": "Fresh Orange Juice",
+    "arabic": "عصير برتقال طازج",
+    "price": "1.500",
+    "image": "pictures/fresh-orange-juice.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 51,
+    "category": "drinks",
+    "name": "Watermelon Juice",
+    "arabic": "عصير بطيخ",
+    "price": "1.500",
+    "image": "pictures/watermelon-juice.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 51,
+    "category": "drinks",
+    "name": "Watermelon Juice",
+    "arabic": "عصير بطيخ",
+    "price": "1.500",
+    "image": "pictures/watermelon-juice.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 47,
+    "category": "drinks",
+    "name": "Laban",
+    "arabic": "لبن",
+    "price": "1.500",
+    "image": "pictures/laban.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 47,
+    "category": "drinks",
+    "name": "Laban",
+    "arabic": "لبن",
+    "price": "1.500",
+    "image": "pictures/laban.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 48,
+    "category": "drinks",
+    "name": "Salted Lassi",
+    "arabic": "لاسي مملح",
+    "price": "1.500",
+    "image": "pictures/salted-lassi.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 48,
+    "category": "drinks",
+    "name": "Salted Lassi",
+    "arabic": "لاسي مملح",
+    "price": "1.500",
+    "image": "pictures/salted-lassi.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 49,
+    "category": "drinks",
+    "name": "Sweet Lassi",
+    "arabic": "لاسي حلو",
+    "price": "1.800",
+    "image": "pictures/sweet-lassi.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 49,
+    "category": "drinks",
+    "name": "Sweet Lassi",
+    "arabic": "لاسي حلو",
+    "price": "1.800",
+    "image": "pictures/sweet-lassi.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 6,
+    "category": "drinks",
+    "name": "Mango Lassi",
+    "arabic": "لاسي مانجو",
+    "price": "2.000",
+    "image": "pictures/mango-lassi.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 6,
+    "category": "drinks",
+    "name": "Mango Lassi",
+    "arabic": "لاسي مانجو",
+    "price": "2.000",
+    "image": "pictures/mango-lassi.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 52,
+    "category": "drinks",
+    "name": "Lemon Mint Juice",
+    "arabic": "عصير ليمون نعناع",
+    "price": "1.500",
+    "image": "pictures/lemon-mint.webp",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 52,
+    "category": "drinks",
+    "name": "Lemon Mint Juice",
+    "arabic": "عصير ليمون نعناع",
+    "price": "1.500",
+    "image": "pictures/lemon-mint.webp",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 60,
+    "category": "drinks",
+    "name": "Karak Tea",
+    "arabic": "شاي كرك",
+    "price": "0.500",
+    "image": "pictures/KARAK.jpg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 60,
+    "category": "drinks",
+    "name": "Karak Tea",
+    "arabic": "شاي كرك",
+    "price": "0.500",
+    "image": "pictures/KARAK.jpg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 105,
+    "category": "drinks",
+    "name": "Sulaimani Tea",
+    "arabic": "شاي سليماني",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 54,
+    "category": "drinks",
+    "name": "Kinza Cola",
+    "arabic": "كينزا كولا",
+    "price": "0.500",
+    "image": "pictures/KINZA.jpg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 54,
+    "category": "drinks",
+    "name": "Kinza Cola",
+    "arabic": "كينزا كولا",
+    "price": "0.500",
+    "image": "pictures/KINZA.jpg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 106,
+    "category": "drinks",
+    "name": "Kinza Lemon",
+    "arabic": "كينزا ليمون",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 106,
+    "category": "drinks",
+    "name": "Kinza Lemon",
+    "arabic": "كينزا ليمون",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 107,
+    "category": "drinks",
+    "name": "Kinza Orange",
+    "arabic": "كينزا برتقال",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 107,
+    "category": "drinks",
+    "name": "Kinza Orange",
+    "arabic": "كينزا برتقال",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 108,
+    "category": "drinks",
+    "name": "Kinza Citrus",
+    "arabic": "كينزا حمضيات",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 108,
+    "category": "drinks",
+    "name": "Kinza Citrus",
+    "arabic": "كينزا حمضيات",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 53,
+    "category": "drinks",
+    "name": "Pepsi",
+    "arabic": "بيبسي",
+    "price": "0.500",
+    "image": "pictures/PEPSI.jpg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 53,
+    "category": "drinks",
+    "name": "Pepsi",
+    "arabic": "بيبسي",
+    "price": "0.500",
+    "image": "pictures/PEPSI.jpg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 57,
+    "category": "drinks",
+    "name": "Mountain Dew",
+    "arabic": "ديو",
+    "price": "0.500",
+    "image": "pictures/MOUNTAIN DEW.jpg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 57,
+    "category": "drinks",
+    "name": "Mountain Dew",
+    "arabic": "ديو",
+    "price": "0.500",
+    "image": "pictures/MOUNTAIN DEW.jpg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 55,
+    "category": "drinks",
+    "name": "7UP",
+    "arabic": "سفن أب",
+    "price": "0.500",
+    "image": "pictures/7UP.jpg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 55,
+    "category": "drinks",
+    "name": "7UP",
+    "arabic": "سفن أب",
+    "price": "0.500",
+    "image": "pictures/7UP.jpg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 109,
+    "category": "drinks",
+    "name": "Acqua Panna Water 500ml",
+    "arabic": "مياه أكوا بانا ٥٠٠ مل",
+    "price": "0.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 109,
+    "category": "drinks",
+    "name": "Acqua Panna Water 500ml",
+    "arabic": "مياه أكوا بانا ٥٠٠ مل",
+    "price": "0.900",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 110,
+    "category": "drinks",
+    "name": "Acqua Panna Water 250ml",
+    "arabic": "مياه أكوا بانا ٢٥٠ مل",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 110,
+    "category": "drinks",
+    "name": "Acqua Panna Water 250ml",
+    "arabic": "مياه أكوا بانا ٢٥٠ مل",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 111,
+    "category": "drinks",
+    "name": "Sparkling Water 500ml",
+    "arabic": "مياه غازية ٥٠٠ مل",
+    "price": "1.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 111,
+    "category": "drinks",
+    "name": "Sparkling Water 500ml",
+    "arabic": "مياه غازية ٥٠٠ مل",
+    "price": "1.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 112,
+    "category": "drinks",
+    "name": "Sparkling Water 250ml",
+    "arabic": "مياه غازية ٢٥٠ مل",
+    "price": "0.800",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 56,
+    "category": "drinks",
+    "name": "Diet Pepsi",
+    "arabic": "دايت بيبسي",
+    "price": "0.500",
+    "image": "pictures/D PEPSI.jpg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 56,
+    "category": "drinks",
+    "name": "Diet Pepsi",
+    "arabic": "دايت بيبسي",
+    "price": "0.500",
+    "image": "pictures/D PEPSI.jpg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 113,
+    "category": "drinks",
+    "name": "7UP Diet",
+    "arabic": "دايت سفن أب",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 113,
+    "category": "drinks",
+    "name": "7UP Diet",
+    "arabic": "دايت سفن أب",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 114,
+    "category": "drinks",
+    "name": "Diet Kinza Cola",
+    "arabic": "دايت كينزا كولا",
+    "price": "0.500",
+    "image": "",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 73,
+    "category": "soup",
+    "name": "Mushroom Soup",
+    "arabic": "شوربة الفطر",
+    "price": "1.900",
+    "image": "pictures/MUSHROOM SOUPS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 73,
+    "category": "soup",
+    "name": "Mushroom Soup",
+    "arabic": "شوربة الفطر",
+    "price": "1.900",
+    "image": "pictures/MUSHROOM SOUPS.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 72,
+    "category": "soup",
+    "name": "Lentil Soup",
+    "arabic": "شوربة العدس",
+    "price": "1.500",
+    "image": "pictures/LENTHIL SOUP.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 72,
+    "category": "soup",
+    "name": "Lentil Soup",
+    "arabic": "شوربة العدس",
+    "price": "1.500",
+    "image": "pictures/LENTHIL SOUP.jpeg",
+    "available": true
+  },
+  {
+    "branch": "sohar",
+    "product_id": 74,
+    "category": "soup",
+    "name": "Tom Yum Soup",
+    "arabic": "شوربة توم يم",
+    "price": "2.500",
+    "image": "pictures/TOM YUM SOUP.jpeg",
+    "available": true
+  },
+  {
+    "branch": "muscat-hills",
+    "product_id": 74,
+    "category": "soup",
+    "name": "Tom Yum Soup",
+    "arabic": "شوربة توم يم",
+    "price": "2.500",
+    "image": "pictures/TOM YUM SOUP.jpeg",
+    "available": true
+  }
+]

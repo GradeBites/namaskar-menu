@@ -1,0 +1,40 @@
+NAMASKAR — TWO BRANCH MENU AND MANAGEMENT
+==========================================
+
+SOHAR:         +968 72100052
+MUSCAT HILLS:  +968 96636330
+
+The customer website works in static mode immediately.
+The public menu is based on the two supplied printed menus; separate drink,
+water and paneer variants are shown as their own orderable cards.
+The original site's unverified older extras are hidden; original picture files
+are preserved. Some missing/wrong item images are left blank until real photos
+are supplied.
+
+TO UPDATE THE EXISTING GITHUB REPOSITORY:
+1. Extract Namaskar_GitHub_Update.zip.
+2. In https://github.com/GradeBites/namaskar-menu, upload the extracted files
+   and backend folder into the repository's root (not the ZIP itself).
+3. Commit to the main branch. Do NOT delete the existing pictures folder.
+4. After GitHub Pages deploys, open the menu and check both branches.
+
+LIVE STAFF DASHBOARDS:
+Before using admin/owner/waiter pages, create a NEW Namaskar Supabase project.
+Follow backend/SETUP.md in the package; run schema.sql, seed.sql and configure
+the owner account. Set the PUBLIC project URL and publishable/anon key in
+backend-config.js. Do NOT add service role keys or staff passwords to GitHub.
+
+After publishing:
+  index.html?branch=sohar
+  index.html?branch=muscat-hills
+  admin.html
+  owner.html
+  waiter.html
+
+The full ZIP contains all existing photos as a complete backup. The update
+ZIP is smaller and only contains files to add or replace in your current repo.
+
+Verification: branch selection, prices, bilingual interface, cart, WhatsApp
+link generation, receipt snapshot, backend-not-configured login checks, and
+local SQL permission tests. Real Supabase connection and WhatsApp account
+availability must be tested once the owner creates and connects the project.
