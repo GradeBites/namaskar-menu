@@ -7,9 +7,10 @@ const menuSections = Array.from(document.querySelectorAll("#menuGrid > [data-cat
 let menuCards = new Map(Array.from(document.querySelectorAll("#menuGrid article[data-id]"), card => [Number(card.dataset.id), card]));
 const STATIC_MENU=MENU.slice(), staticCards=new Map(Array.from(menuCards,([id,card])=>[id,card.cloneNode(true)]));
 const tr={
-  en:{selectBranch:"Select your branch",branchLabel:"Branch",restaurant:"Indian restaurant",locations:"Locations",hero:"A taste of India.",heroDesc:"From fragrant spices to comforting classics, find your favourite dish.",explore:"Explore the menu ↗",demo:"Design preview · Sample menu, prices and illustrative food photography.",ourMenu:"Our menu",chooseDish:"Choose what you’re craving.",search:"Search dishes",noResults:"No dishes match your search.",yourOrder:"Your order",service:"Choose your service",carOrder:"Car order",tableOrder:"Table order",name:"Your name",namePh:"Enter your name",carLabel:"Car number / plate",tableLabel:"Table number",carPh:"Enter your car number",tablePh:"Enter your table number",selection:"Selected items",note:"Additional message",notePh:"e.g. Less spicy, no onions...",total:"Order total",needHelp:"Need a hand?",waiter:"Call a waiter",bill:"Request the bill",ingredients:"Ingredients",addOrder:"Add to order",ourLocations:"Our locations",viewReceipt:"View complete order",sendWhatsapp:"Open WhatsApp",copyLink:"Copy order link",picture:"Save order picture",add:"+ Add",items:"items",each:"each",empty:"No dishes selected yet.",added:"Added to your order.",needItem:"Please add at least one dish.",needName:"Please enter your name.",needPlace:"Please enter your car or table number.",preview:"Preview order",submit:"Submit order via WhatsApp",demoFine:"Sample menu and prices. Verify them before sending a real order.",liveFine:"Open WhatsApp and press Send to submit your order.",ready:"Order ready",previewReady:"Order preview",previewDesc:"This is a sample order. No message has been sent.",sendDesc:"Open WhatsApp, then press Send to confirm your order with the restaurant.",unconfigured:"Restaurant details will be added here.",openMaps:"Open in Maps",copied:"Order link copied.",copyFail:"Could not copy. Open the order page and copy its address.",demoRequest:"Live service requests are not configured.",photoNote:"Order picture saved.",pricePending:"Price to be confirmed"},
-  ar:{selectBranch:"اختر الفرع",branchLabel:"الفرع",restaurant:"مطعم هندي",locations:"المواقع",hero:"مذاق الهند.",heroDesc:"من التوابل العطرة إلى الأطباق الكلاسيكية، اختر طبقك المفضل.",explore:"استكشف القائمة ↗",demo:"معاينة التصميم · قائمة وأسعار وصور توضيحية.",ourMenu:"قائمة الطعام",chooseDish:"اختر ما تشتهيه.",search:"ابحث عن طبق",noResults:"لا توجد أطباق مطابقة لبحثك.",yourOrder:"طلبك",service:"اختر طريقة الخدمة",carOrder:"طلب السيارة",tableOrder:"طلب الطاولة",name:"اسمك",namePh:"أدخل اسمك",carLabel:"رقم السيارة / اللوحة",tableLabel:"رقم الطاولة",carPh:"أدخل رقم سيارتك",tablePh:"أدخل رقم طاولتك",selection:"الأصناف المختارة",note:"رسالة إضافية",notePh:"مثلاً: بدون بصل، حار أقل...",total:"إجمالي الطلب",needHelp:"هل تحتاج مساعدة؟",waiter:"استدعاء النادل",bill:"طلب الفاتورة",ingredients:"المكونات",addOrder:"أضف إلى الطلب",ourLocations:"مواقعنا",viewReceipt:"عرض الطلب الكامل",sendWhatsapp:"فتح واتساب",copyLink:"نسخ رابط الطلب",picture:"حفظ صورة الطلب",add:"+ أضف",items:"أصناف",each:"للقطعة",empty:"لم تختر أي أطباق بعد.",added:"تمت الإضافة إلى طلبك.",needItem:"يرجى إضافة طبق واحد على الأقل.",needName:"يرجى إدخال اسمك.",needPlace:"يرجى إدخال رقم السيارة أو الطاولة.",preview:"معاينة الطلب",submit:"إرسال الطلب عبر واتساب",demoFine:"قائمة وأسعار تجريبية. يرجى التحقق منها قبل إرسال طلب فعلي.",liveFine:"افتح واتساب واضغط إرسال لإرسال طلبك.",ready:"طلبك جاهز",previewReady:"معاينة الطلب",previewDesc:"هذا طلب تجريبي. لم يتم إرسال أي رسالة.",sendDesc:"افتح واتساب واضغط إرسال لتأكيد الطلب مع المطعم.",unconfigured:"ستتم إضافة تفاصيل المطعم هنا.",openMaps:"فتح الخريطة",copied:"تم نسخ رابط الطلب.",copyFail:"تعذر النسخ. افتح صفحة الطلب وانسخ عنوانها.",demoRequest:"لم يتم إعداد طلبات الخدمة الفعلية.",photoNote:"تم حفظ صورة الطلب.",pricePending:"السعر قيد التأكيد"}
+  en:{selectBranch:"Select your branch",branchLabel:"Branch",restaurant:"Indian restaurant",locations:"Locations",hero:"A taste of India.",heroDesc:"From fragrant spices to comforting classics, find your favourite dish.",explore:"Explore the menu ↗",demo:"Design preview · Sample menu, prices and illustrative food photography.",ourMenu:"Our menu",chooseDish:"Choose what you’re craving.",search:"Search dishes",noResults:"No dishes match your search.",yourOrder:"Your order",service:"Choose your service",carOrder:"Car order",tableOrder:"Table order",name:"Your name",namePh:"Enter your name",carLabel:"Car number",tableLabel:"Table number",carPh:"Enter your car number",tablePh:"Enter your table number",selection:"Selected items",note:"Additional message",notePh:"e.g. Less spicy, no onions...",total:"Order total",needHelp:"Need a hand?",waiter:"Call a waiter",bill:"Request the bill",ingredients:"Ingredients",addOrder:"Add to order",ourLocations:"Our locations",viewReceipt:"View complete order",sendWhatsapp:"Open WhatsApp",copyLink:"Copy order link",picture:"Save order picture",add:"+ Add",items:"items",each:"each",empty:"No dishes selected yet.",added:"Added to your order.",needItem:"Please add at least one dish.",needName:"Please enter your name.",needPlace:"Please enter your car or table number.",preview:"Preview order",submit:"Submit order via WhatsApp",demoFine:"Sample menu and prices. Verify them before sending a real order.",liveFine:"Open WhatsApp and press Send to submit your order.",ready:"Order ready",previewReady:"Order preview",previewDesc:"This is a sample order. No message has been sent.",sendDesc:"Open WhatsApp, then press Send to confirm your order with the restaurant.",unconfigured:"Restaurant details will be added here.",openMaps:"Open in Maps",copied:"Order link copied.",copyFail:"Could not copy. Open the order page and copy its address.",demoRequest:"Live service requests are not configured.",photoNote:"Order picture saved.",pricePending:"Price to be confirmed"},
+  ar:{selectBranch:"اختر الفرع",branchLabel:"الفرع",restaurant:"مطعم هندي",locations:"المواقع",hero:"مذاق الهند.",heroDesc:"من التوابل العطرة إلى الأطباق الكلاسيكية، اختر طبقك المفضل.",explore:"استكشف القائمة ↗",demo:"معاينة التصميم · قائمة وأسعار وصور توضيحية.",ourMenu:"قائمة الطعام",chooseDish:"اختر ما تشتهيه.",search:"ابحث عن طبق",noResults:"لا توجد أطباق مطابقة لبحثك.",yourOrder:"طلبك",service:"اختر طريقة الخدمة",carOrder:"طلب السيارة",tableOrder:"طلب الطاولة",name:"اسمك",namePh:"أدخل اسمك",carLabel:"رقم السيارة",tableLabel:"رقم الطاولة",carPh:"أدخل رقم سيارتك",tablePh:"أدخل رقم طاولتك",selection:"الأصناف المختارة",note:"رسالة إضافية",notePh:"مثلاً: بدون بصل، حار أقل...",total:"إجمالي الطلب",needHelp:"هل تحتاج مساعدة؟",waiter:"استدعاء النادل",bill:"طلب الفاتورة",ingredients:"المكونات",addOrder:"أضف إلى الطلب",ourLocations:"مواقعنا",viewReceipt:"عرض الطلب الكامل",sendWhatsapp:"فتح واتساب",copyLink:"نسخ رابط الطلب",picture:"حفظ صورة الطلب",add:"+ أضف",items:"أصناف",each:"للقطعة",empty:"لم تختر أي أطباق بعد.",added:"تمت الإضافة إلى طلبك.",needItem:"يرجى إضافة طبق واحد على الأقل.",needName:"يرجى إدخال اسمك.",needPlace:"يرجى إدخال رقم السيارة أو الطاولة.",preview:"معاينة الطلب",submit:"إرسال الطلب عبر واتساب",demoFine:"قائمة وأسعار تجريبية. يرجى التحقق منها قبل إرسال طلب فعلي.",liveFine:"افتح واتساب واضغط إرسال لإرسال طلبك.",ready:"طلبك جاهز",previewReady:"معاينة الطلب",previewDesc:"هذا طلب تجريبي. لم يتم إرسال أي رسالة.",sendDesc:"افتح واتساب واضغط إرسال لتأكيد الطلب مع المطعم.",unconfigured:"ستتم إضافة تفاصيل المطعم هنا.",openMaps:"فتح الخريطة",copied:"تم نسخ رابط الطلب.",copyFail:"تعذر النسخ. افتح صفحة الطلب وانسخ عنوانها.",demoRequest:"لم يتم إعداد طلبات الخدمة الفعلية.",photoNote:"تم حفظ صورة الطلب.",pricePending:"السعر قيد التأكيد"}
 };
+const placeByMode={car:"",table:""};
 let lang="en", category="all", mode="car", cart={}, current=null, qty=1, selectedReceipt=null, actionModal=null, toastTimer;
 const T=k=>tr[lang][k]||k;
 const branchSelect=$("branchSelect");
@@ -56,7 +57,7 @@ async function syncBranch(){
 branchSelect.addEventListener("change",()=>{
  const next=branchSelect.value;if(next===branch)return;
  if(Object.keys(cart).length&&!confirm(lang==="ar"?"تغيير الفرع سيؤدي إلى مسح الطلب. متابعة؟":"Changing branch will clear your current order. Continue?")){branchSelect.value=branch;return;}
- branch=next;cart={};current=null;selectedReceipt=null;category="all";closeModal();$("search").value="";branchLabels();applyLang();syncBranch();
+ branch=next;placeByMode.car="";placeByMode.table="";$("locationNumber").value="";cart={};current=null;selectedReceipt=null;category="all";closeModal();$("search").value="";branchLabels();applyLang();syncBranch();
 });
 const money=n=>Number(n).toFixed(3)+" "+CONFIG.currency;
 const product=id=>MENU.find(p=>p.id===Number(id));
@@ -86,12 +87,15 @@ function applyLang(){
  $("submitOrder").textContent=T(hasWhatsApp()?"submit":"preview");$("dockLabel").textContent=T(hasWhatsApp()?"submit":"preview");$("finePrint").textContent=T(isLive()?"liveFine":"demoFine");
  $("demoNotice").hidden=!CONFIG.demoMode;
  $("contactWhatsApp").textContent=lang==="ar"?"تواصل مع المطعم عبر واتساب":"Contact restaurant directly on WhatsApp";
- if(hasWhatsApp())$("contactWhatsApp").href="https://wa.me/"+waNumber();
+ if(hasWhatsApp()){const href="https://wa.me/"+waNumber(); for(const id of ["contactWhatsApp","submitOrder","dockSubmit"])$(id).href=href;}
  branchLabels();renderMode();renderCategories();renderMenu();renderCart();
 }
 function renderMode(){
  document.querySelectorAll("[data-mode]").forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
- $("locationLabel").textContent=T(mode==="car"?"carLabel":"tableLabel");$("locationNumber").placeholder=T(mode==="car"?"carPh":"tablePh");
+ const field=$("locationNumber");
+ $("locationLabel").textContent=T(mode==="car"?"carLabel":"tableLabel");field.placeholder=T(mode==="car"?"carPh":"tablePh");
+ field.inputMode=mode==="table"?"numeric":"text";field.maxLength=mode==="table"?3:30;
+ $("serviceHint").textContent=window.NamaskarBackend?.configured&&mode==="table"?(lang==="ar"?"يصل طلبك مباشرة إلى موظفي الفرع.":"Your request goes directly to branch staff."):(lang==="ar"?"يفتح الطلب واتساب للتواصل مع الفرع.":"Requests open WhatsApp to contact the selected branch.");
 }
 function renderCategories(){const root=$("categoryNav");root.replaceChildren();for(const c of CATEGORIES){if(c.id!=="all"&&!MENU.some(p=>available(p)&&p.category===c.id))continue;const b=button("category-btn"+(category===c.id?" active":""),c[lang],()=>{category=c.id;renderCategories();renderMenu();});b.setAttribute("aria-pressed",String(c.id===category));root.append(b);}}
 // Keep all products in HTML. Search and category filters only hide/show them.
@@ -204,7 +208,7 @@ function renderLocations(){
 $("locBtn").addEventListener("click",renderLocations);$("footerLoc").addEventListener("click",renderLocations);
 $("langToggle").addEventListener("click",()=>{lang=lang==="en"?"ar":"en";applyLang();});
 $("search").addEventListener("input",renderMenu);
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;renderMode();}));
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.mode;if(next===mode)return;placeByMode[mode]=$("locationNumber").value;mode=next;$("locationNumber").value=placeByMode[mode];renderMode();}));
 function checkInfo(){
  if(!$("customerName").value.trim()){notify(T("needName"));$("customerName").focus();return false;}
  if(!$("locationNumber").value.trim()){notify(T("needPlace"));$("locationNumber").focus();return false;}
@@ -250,12 +254,14 @@ function checkoutError(message){
  node.textContent=message;node.hidden=!message;
  if(message)notify(message);
 }
+function validTableNumber(value){return /^\d{1,3}$/.test(value)&&Number(value)>=1&&Number(value)<=100;}
+function locationError(){const value=$("locationNumber").value.trim();if(!value)return T("needPlace");if(mode==="table"&&!validTableNumber(value))return lang==="ar"?"أدخل رقم طاولة من ١ إلى ١٠٠":"Enter a table number from 1 to 100.";return "";}
 function readySnapshot(){
  checkoutError("");
  if(!menuReady){checkoutError(lang==="ar"?"يرجى تحديث القائمة":"Live menu is not ready. Please refresh.");return null;}
  if(!count()){checkoutError(T("needItem"));document.getElementById("menu")?.scrollIntoView({behavior:"smooth"});return null;}
  if(!$("customerName").value.trim()){checkoutError(T("needName"));$("customerName").focus();return null;}
- if(!$("locationNumber").value.trim()){checkoutError(T("needPlace"));$("locationNumber").focus();return null;}
+ const missing=locationError();if(missing){checkoutError(missing);$("locationNumber").focus();return null;}
  return snapshot();
 }
 function prepareOrderPreview(o){
@@ -285,10 +291,10 @@ $("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.w
 async function serviceRequest(type){
  if(!menuReady){notify(lang==="ar"?"القائمة غير متاحة":"Refresh the live menu first.");return;}
  if(!isLive()){notify(T("demoRequest"));return;}
- if(!$("locationNumber").value.trim()){notify(T("needPlace"));$("locationNumber").focus();return;}
+ const missing=locationError();if(missing){notify(missing);$("locationNumber").focus();return;}
  const place=$("locationNumber").value.trim(),label=type==="waiter"?"WAITER REQUEST":"BILL REQUEST";
  if(window.NamaskarBackend?.configured&&mode==="table"){
-  const table=Number(place);if(!/^\d{1,3}$/.test(place)||table<1||table>100){notify(lang==="ar"?"أدخل رقم طاولة من ١ إلى ١٠٠":"Enter a table number from 1 to 100.");return;}
+  const table=Number(place);
   try{const result=await NamaskarBackend.rpc("namaskar_request_service",{p_branch:branch,p_table:table,p_kind:type});notify(result==="duplicate"?(lang==="ar"?"تم إرسال الطلب بالفعل":"Request already active."):(lang==="ar"?"تم إرسال الطلب إلى الموظفين":"Request sent to branch staff."));return;}
   catch(e){notify(lang==="ar"?"تعذر الاتصال. يرجى المحاولة مجدداً":"Live request failed. Please try again or contact staff.");return;}
  }

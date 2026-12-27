@@ -7,15 +7,15 @@
   <meta name="description" content="Namaskar Indian Restaurant digital menu and ordering.">
   <title>Namaskar | Indian Restaurant</title>
   <!-- WEBSITE STYLES -->
-  <link rel="stylesheet" href="Style.css?v=9">
+  <link rel="stylesheet" href="Style.css?v=10">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="pictures/icon-192.png">
   <!-- RESTAURANT SETTINGS + HTML MENU READER -->
-  <script defer src="backend-config.js?v=9"></script>
-  <script defer src="backend.js?v=9"></script>
-  <script defer src="menu-data.js?v=9"></script>
+  <script defer src="backend-config.js?v=10"></script>
+  <script defer src="backend.js?v=10"></script>
+  <script defer src="menu-data.js?v=10"></script>
   <!-- CART, LANGUAGE, SEARCH AND WHATSAPP ORDERING -->
-  <script defer src="app.js?v=9"></script>
+  <script defer src="app.js?v=10"></script>
 </head>
 <body class="menu-page">
 <!-- 01. HEADER / LOGO / NAVIGATION -->
@@ -2957,7 +2957,7 @@
         </div>
         <label class="field-label" for="customerName" data-i18n="name">Your name</label>
         <input id="customerName" class="text-field" type="text" maxlength="40" placeholder="Enter your name" data-ph="namePh" autocomplete="name">
-        <label class="field-label" id="locationLabel" for="locationNumber">Car number / plate</label>
+        <label class="field-label" id="locationLabel" for="locationNumber">Car number</label>
         <input id="locationNumber" class="text-field" type="text" maxlength="30" placeholder="Enter your car number">
       </section>
       <section class="checkout-section cart-section">
@@ -2974,7 +2974,10 @@
       </section>
       <section class="service-panel">
         <h3 data-i18n="needHelp">Need a hand?</h3>
-        <div class="service-actions"><button id="waiterCall" class="secondary-btn" type="button" data-i18n="waiter">Call a waiter</button><button id="billRequest" class="secondary-btn" type="button" data-i18n="bill">Request the bill</button></div>
+        <div class="service-actions">
+          <button id="waiterCall" class="secondary-btn bell-call" type="button"><span class="classic-bell" aria-hidden="true"><i></i></span><span data-i18n="waiter">Call a waiter</span></button>
+          <button id="billRequest" class="secondary-btn bill-call" type="button"><span class="bill-symbol" aria-hidden="true"></span><span data-i18n="bill">Request the bill</span></button>
+        </div><p id="serviceHint" class="service-hint"></p>
       </section>
     </aside>
   </div>

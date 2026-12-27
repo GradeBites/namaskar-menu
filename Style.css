@@ -201,3 +201,18 @@ html[dir="rtl"] .footer-inner {
 .branch-picker select{width:min(55%,230px);font-weight:700}
 .branch-order{font-size:13px;color:var(--green);font-weight:700;margin:0 0 10px}
 #liveMenuStatus{font-size:13px;color:var(--rust);margin:8px 0}
+
+/* Namaskar service actions: a traditional brass counter bell */
+.service-actions{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-actions .secondary-btn{min-height:82px;border-radius:12px;padding:10px 6px;flex-direction:column;gap:7px;font-size:12px;line-height:1.25}
+.service-actions .bell-call{color:#fffaf0;background:#16372c;border-color:#16372c}
+.service-actions .bell-call:hover{background:#285443}
+.service-actions .bill-call{background:#fbf7ed;border-color:#d1c4ae}
+.service-actions .bill-call:hover{background:#f0e8d8}
+.classic-bell{position:relative;display:inline-block;width:39px;height:31px;flex:none}
+.classic-bell:before{content:"";position:absolute;left:5px;right:5px;height:19px;bottom:5px;border:1px solid #b9843d;border-radius:23px 23px 3px 3px;background:linear-gradient(110deg,#b17a37 0,#f8dca1 37%,#d9ab64 60%,#9e692f);box-shadow:inset 0 1px 1px #fff8d7a0}
+.classic-bell:after{content:"";position:absolute;width:38px;height:5px;left:0;bottom:1px;border-radius:4px;background:linear-gradient(#f6dca0,#a97537);border:1px solid #ac7837}
+.classic-bell i{position:absolute;width:9px;height:7px;top:0;left:15px;background:linear-gradient(#f3d8a1,#bd8542);border:1px solid #a87439;border-radius:4px 4px 2px 2px}
+.bill-symbol{width:22px;height:27px;border:1.6px solid currentColor;border-radius:3px;position:relative}
+.bill-symbol:after{content:"";height:1.5px;width:12px;background:currentColor;position:absolute;top:7px;left:4px;box-shadow:0 5px currentColor,0 10px currentColor}
+.service-hint{font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.45}
