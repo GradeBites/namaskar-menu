@@ -304,18 +304,24 @@ function prepareOrderPreview(o,draft=hasWhatsApp()?whatsappDraft(o):null){
  $("receiptLink").hidden=false;$("copyLink").hidden=false;$("sendPicture").hidden=false;
  openModal("sendModal");
 }
+// One click routes straight to the appropriate WhatsApp client. Keep the
+// separate "View complete order" button for receipts and recovery.
+function directOrderUrl(draft,id){
+ const mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"")||(/Macintosh/i.test(navigator.userAgent||"")&&navigator.maxTouchPoints>1);
+ return mobile?draft.url:alternativeWhatsAppUrl(draft,id);
+}
 function submitDirect(event){
- const o=readySnapshot();
- if(!o){event.preventDefault();return;}
- if(!hasWhatsApp()){event.preventDefault();prepareOrderPreview(o);return;}
- const draft=whatsappDraft(o);
- // Do not use a popup or change the href during a click; in-app browsers
- // may block new tabs or ignore a dynamically changed anchor destination.
- // Open synchronously in the current tab while the customer gesture is active.
  event.preventDefault();
- prepareOrderPreview(o,draft);
- if(draft.manual)return;
- try{window.location.assign(draft.url);}catch{notify(lang==="ar"?"استخدم زر فتح واتساب أدناه":"Use Open WhatsApp or the alternate link in the order preview.");}
+ const o=readySnapshot();
+ if(!o)return;
+ if(!hasWhatsApp()){prepareOrderPreview(o);return;}
+ const draft=whatsappDraft(o);
+ // Do not open a preview/confirmation modal before the normal handoff.
+ // A very long order is the sole exception: never launch a blank chat as
+ // though a full order were already filled in.
+ if(draft.manual){prepareOrderPreview(o,draft);return;}
+ try{window.location.assign(directOrderUrl(draft,o.branch));}
+ catch{prepareOrderPreview(o,draft);notify(lang==="ar"?"استخدم زر فتح واتساب":"Use Open WhatsApp or the alternate link in the order preview.");}
 }
 $("submitOrder").addEventListener("click",submitDirect);
 $("dockSubmit").addEventListener("click",submitDirect);
