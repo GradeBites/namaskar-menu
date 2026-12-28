@@ -15,7 +15,7 @@
   <script defer src="backend.js?v=12"></script>
   <script defer src="menu-data.js?v=12"></script>
   <!-- CART, LANGUAGE, SEARCH AND WHATSAPP ORDERING -->
-  <script defer src="app.js?v=12"></script>
+  <script defer src="app.js?v=13"></script>
 </head>
 <body class="menu-page">
 <!-- 01. HEADER / LOGO / NAVIGATION -->
@@ -2966,7 +2966,7 @@
         <label class="field-label" for="customerNote" data-i18n="note">Additional message</label>
         <textarea id="customerNote" class="text-field" rows="3" maxlength="300" placeholder="e.g. Less spicy, no onions..." data-ph="notePh"></textarea>
         <div class="total-row"><span data-i18n="total">Order total</span><strong id="cartTotal">0.000 OMR</strong></div>
-        <a id="submitOrder" class="primary-btn checkout-submit" href="#checkout">Submit Order via WhatsApp</a>
+        <button id="submitOrder" class="primary-btn checkout-submit" type="button">Submit Order via WhatsApp</button>
         <button id="previewOrder" class="secondary-btn preview-order" type="button" data-i18n="viewReceipt">View complete order</button>
         <p id="checkoutError" class="checkout-error" role="alert" hidden></p>
         <p class="fine-print" id="finePrint"></p>
@@ -3001,7 +3001,7 @@
   <div class="modal-box"><button class="modal-close" data-close aria-label="Close" type="button">×</button><div class="modal-body"><h2 id="locTitle" data-i18n="ourLocations">Our locations</h2><div id="locList"></div></div></div>
 </div>
 <div class="modal" id="sendModal" role="dialog" aria-modal="true" aria-labelledby="sendTitle" hidden>
-  <div class="modal-box"><button class="modal-close" data-close aria-label="Close" type="button">×</button><div class="modal-body"><h2 id="sendTitle"></h2><p id="sendDesc" class="modal-desc"></p><div id="orderPreview"></div><div class="send-actions"><a class="primary-btn" id="receiptLink" target="_blank" rel="noopener" data-i18n="viewReceipt">View complete order</a><a class="primary-btn wa-btn" id="sendLink" target="_blank" rel="noopener" data-i18n="sendWhatsapp">Open WhatsApp</a><button class="secondary-btn" id="copyOrderText" type="button" hidden>Copy order text</button><button class="secondary-btn" id="copyLink" data-i18n="copyLink" type="button">Copy order link</button><button class="secondary-btn" id="sendPicture" type="button" data-i18n="picture">Save order picture</button></div></div></div>
+  <div class="modal-box"><button class="modal-close" data-close aria-label="Close" type="button">×</button><div class="modal-body"><h2 id="sendTitle"></h2><p id="sendDesc" class="modal-desc"></p><div id="orderPreview"></div><label class="field-label" id="orderMessageLabel" for="orderMessageText">Complete order message</label><textarea id="orderMessageText" class="text-field" rows="7" readonly aria-labelledby="orderMessageLabel"></textarea><div class="send-actions"><a class="primary-btn" id="receiptLink" target="_blank" rel="noopener" data-i18n="viewReceipt">View complete order</a><a class="primary-btn wa-btn" id="sendLink" data-i18n="sendWhatsapp">Open WhatsApp</a><a class="secondary-btn" id="sendAlternate" hidden>Open WhatsApp Web instead</a><button class="secondary-btn" id="copyOrderText" type="button" hidden>Copy order text</button><button class="secondary-btn" id="copyLink" data-i18n="copyLink" type="button">Copy order link</button><button class="secondary-btn" id="sendPicture" type="button" data-i18n="picture">Save order picture</button></div></div></div>
 </div>
 <div class="order-dock" aria-label="Submit order">
   <div class="order-dock-inner">
@@ -3009,10 +3009,10 @@
       <span id="dockCount">0 items</span>
       <strong id="dockTotal">0.000 OMR</strong>
     </div>
-    <a class="dock-submit" id="dockSubmit" href="#checkout">
+    <button class="dock-submit" id="dockSubmit" type="button">
       <span class="wa-symbol" aria-hidden="true">☎</span>
       <span id="dockLabel">Submit Order via WhatsApp</span>
-    </a>
+    </button>
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -3020,17 +3020,8 @@
 	<script>
 (function () {
   'use strict';
-  var PHONE = '96872803556';
-  var SITE_URL = ''; // after uploading your site, put its address here, e.g. 'https://namaskar.com/index.html'
-  function $(id) { return document.getElementById(id); }
-  function val(id) { var e = $(id); return e && e.value ? e.value.trim() : ''; }
-  function money(n) { return n.toFixed(3) + ' OMR'; }
-  function say(msg) {
-    var e = $('checkoutError');
-    if (e) { e.textContent = msg; e.hidden = false; }
-    alert(msg);
-  }
-
+  // Legacy receipts only; the live ordering service is handled by app.js.
+  function money(n) { return n.toFixed(3) + " OMR"; }
   /* ---------- menu data read from the HTML cards ---------- */
   function menu() {
     var list = [];
@@ -3053,112 +3044,11 @@
     return null;
   }
 
-  /* ---------- read the cart shown on screen ---------- */
-  function cart() {
-    var box = $('cartItems'), out = [], seen = {};
-    if (!box) return out;
-    var items = menu().sort(function (a, b) { return b.name.length - a.name.length; });
-    Array.prototype.slice.call(box.children).forEach(function (row) {
-      var text = (row.textContent || '').replace(/\s+/g, ' ').trim(), hit = null;
-      for (var i = 0; i < items.length; i++) {
-        if (text.toLowerCase().indexOf(items[i].name.toLowerCase()) > -1) { hit = items[i]; break; }
-      }
-      if (!hit) return;
-      var qty = 0, el = row.querySelector('[data-qty],.qty,.cart-qty,b,input');
-      if (el) qty = parseInt(el.value || el.getAttribute('data-qty') || el.textContent, 10);
-      if (!qty || isNaN(qty)) { var m = text.match(/[x×]\s*(\d+)|(\d+)\s*[x×]/i); qty = m ? parseInt(m[1] || m[2], 10) : 1; }
-      if (seen[hit.id]) { seen[hit.id].qty += qty; return; }
-      seen[hit.id] = { id: hit.id, name: hit.name, price: hit.price, qty: qty };
-      out.push(seen[hit.id]);
-    });
-    return out;
-  }
-
-  /* ---------- order link encode / decode ---------- */
-  function enc(obj) {
-    return btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
-      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
   function dec(s) {
     s = s.replace(/-/g, '+').replace(/_/g, '/');
     while (s.length % 4) s += '=';
     return JSON.parse(decodeURIComponent(escape(atob(s))));
   }
-  function orderLink(o) {
-    var base = SITE_URL || (location.origin + location.pathname);
-    return base + '?order=' + enc(o);
-  }
-
-  /* ---------- open WhatsApp directly ---------- */
-  var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
-  function go(text) {
-    var q = 'phone=' + PHONE + '&text=' + encodeURIComponent(text);
-    if (IS_MOBILE) {
-      // Phone: open the WhatsApp app straight to the restaurant chat, in the same tab
-      var left = false, timer;
-      function gone() { left = true; clearTimeout(timer); }
-      document.addEventListener('visibilitychange', function () { if (document.hidden) gone(); });
-      window.addEventListener('pagehide', gone);
-      window.addEventListener('blur', gone);
-      window.location.href = 'whatsapp://send?' + q;
-      // if the app did not open (not installed), fall back to the normal WhatsApp link
-      timer = setTimeout(function () {
-        if (!left) window.location.href = 'https://api.whatsapp.com/send?' + q;
-      }, 1800);
-    } else {
-      // Computer: open WhatsApp Web chat directly
-      var w = null;
-      try { w = window.open('https://web.whatsapp.com/send?' + q, '_blank'); } catch (e) {}
-      if (!w) window.location.href = 'https://web.whatsapp.com/send?' + q;
-    }
-  }
-
-  function mode() {
-    var b = document.querySelector('.mode-btn.active');
-    return (b && b.getAttribute('data-mode')) || 'car';
-  }
-  function who() {
-    var m = mode(), name = val('customerName'), loc = val('locationNumber');
-    if (!name) { say('Please enter your name.'); return null; }
-    if (!loc) { say('Please enter your ' + (m === 'table' ? 'table number.' : 'car number.')); return null; }
-    return { m: m, label: m === 'table' ? 'Table' : 'Car', name: name, loc: loc };
-  }
-
-  function order() {
-    var c = cart();
-    if (!c.length) return say('Please add at least one item first.');
-    var w = who(); if (!w) return;
-    var note = val('customerNote'), total = 0;
-    var lines = c.map(function (x, i) {
-      total += x.price * x.qty;
-      return (i + 1) + '. ' + x.name + ' x' + x.qty + ' - ' + money(x.price * x.qty);
-    });
-    var link = orderLink({
-      m: w.m, n: w.name, l: w.loc, t: note,
-      i: c.map(function (x) { return [x.id, x.qty]; })
-    });
-    go('New Order - Namaskar\nService: ' + (w.m === 'table' ? 'Table order' : 'Car order') +
-       '\nName: ' + w.name + '\n' + w.label + ' number: ' + w.loc + '\n\n' + lines.join('\n') +
-       '\n\nTotal: ' + money(total) + (note ? '\n\nNote: ' + note : '') +
-       '\n\nView full order with photos:\n' + link);
-  }
-  function service(kind) {
-    var w = who(); if (!w) return;
-    go((kind === 'bill' ? 'Bill request' : 'Waiter call') + ' - Namaskar\n' + w.label + ' number: ' + w.loc +
-       '\nName: ' + w.name + '\n' + (kind === 'bill' ? 'Please bring the bill.' : 'Please send a waiter.'));
-  }
-
-  function handler(e) {
-    var t = e.target && e.target.closest ? e.target.closest('#submitOrder,#dockSubmit,#waiterCall,#billRequest,#contactWhatsApp') : null;
-    if (!t) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    if (t.id === 'submitOrder' || t.id === 'dockSubmit') order();
-    else if (t.id === 'waiterCall') service('waiter');
-    else if (t.id === 'billRequest') service('bill');
-    else go('Hello Namaskar, I have a question.');
-  }
-  // New orders are handled by app.js; this script only supports older receipt links.
-
   /* ---------- receipt page (opens when the link has ?order=...) ---------- */
   function el(tag, css, text) {
     var n = document.createElement(tag);

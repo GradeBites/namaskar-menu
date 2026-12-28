@@ -87,7 +87,7 @@ function applyLang(){
  $("submitOrder").textContent=T(hasWhatsApp()?"submit":"preview");$("dockLabel").textContent=T(hasWhatsApp()?"submit":"preview");$("finePrint").textContent=T(isLive()?"liveFine":"demoFine");
  $("demoNotice").hidden=!CONFIG.demoMode;
  $("contactWhatsApp").textContent=lang==="ar"?"تواصل مع المطعم عبر واتساب":"Contact restaurant directly on WhatsApp";
- if(hasWhatsApp()){const href="https://wa.me/"+waNumber(); for(const id of ["contactWhatsApp","submitOrder","dockSubmit"])$(id).href=href;}
+ if(hasWhatsApp())$("contactWhatsApp").href=waUrl("");else $("contactWhatsApp").href="#checkout";
  branchLabels();renderMode();renderCategories();renderMenu();renderCart();
 }
 function renderMode(){
@@ -235,6 +235,7 @@ function orderMessage(o,link){
  o.rows.forEach(([id,q,p])=>lines.push(product(id).name+" × "+q+" — "+money(q*p/1000)));
  lines.push("","Items: "+o.rows.reduce((s,r)=>s+r[1],0),"Total: "+money(o.amount/1000));
  if(o.note)lines.push("Note: "+o.note);
+ if(!link)return lines.join("\n");
  const receiptAddress=new URL(link);
  const localTest=/^(localhost|127\.|0\.0\.0\.0|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|\[::1\])/i.test(receiptAddress.hostname);
  if(/^https?:/.test(link)&&!localTest)lines.push("","View complete order (images & details):",link);
@@ -244,8 +245,22 @@ function waUrl(msg,id=branch){
  const number=waNumber(id);if(!/^\d{8,15}$/.test(number))throw Error("Branch WhatsApp is unavailable.");
  return "https://wa.me/"+number+(msg?"?text="+encodeURIComponent(msg):"");
 }
-// Large orders can exceed reliable click-to-chat URL sizes; provide a copy/paste fallback.
-function whatsappDraft(o){const link=receiptURL(o),full=orderMessage(o,link),url=waUrl(full,o.branch);if(url.length<=7000)return {url,full,manual:false};return {url:waUrl("",o.branch),full,manual:true};}
+// Keep click-to-chat URLs compact. Always preserve the complete text and receipt
+// in the on-page checkout, even if a browser or WhatsApp cannot prefill a long order.
+const WA_DRAFT_URL_BUDGET=2000;
+function alternativeWhatsAppUrl(draft,id){
+ const number=waNumber(id);if(!/^\d{8,15}$/.test(number))throw Error("Branch WhatsApp is unavailable.");
+ const message=draft.manual?"":draft.message;
+ const query="phone="+number+(message?"&text="+encodeURIComponent(message):"");
+ return (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"")?"whatsapp://send?":"https://web.whatsapp.com/send?")+query;
+}
+function whatsappDraft(o){
+ const link=receiptURL(o),full=orderMessage(o,link),plain=orderMessage(o,"");
+ const fullUrl=waUrl(full,o.branch),plainUrl=waUrl(plain,o.branch);
+ if(fullUrl.length<=WA_DRAFT_URL_BUDGET)return {url:fullUrl,full,message:full,manual:false,receiptSeparate:false};
+ if(plainUrl.length<=WA_DRAFT_URL_BUDGET)return {url:plainUrl,full,message:plain,manual:false,receiptSeparate:true};
+ return {url:waUrl("",o.branch),full,message:full,manual:true,receiptSeparate:false};
+}
 async function postToKitchen(type,o){
  if(!isLive()||!CONFIG.firebaseUrl)return;
  const payload={type,name:o.name,place:o.place,mode:o.mode,note:o.note,time:o.time,total:type==="order"?o.amount/1000:0,done:false,
@@ -267,14 +282,24 @@ function readySnapshot(){
  const missing=locationError();if(missing){checkoutError(missing);$("locationNumber").focus();return null;}
  return snapshot();
 }
-function prepareOrderPreview(o){
+function prepareOrderPreview(o,draft=hasWhatsApp()?whatsappDraft(o):null){
  selectedReceipt=o;const link=receiptURL(o);
  $("sendTitle").textContent=T(isLive()?"ready":"previewReady");
  $("sendDesc").textContent=T(hasWhatsApp()?"sendDesc":"previewDesc");
- $("orderPreview").replaceChildren(E("div","total-row",money(o.amount/1000)));
- $("receiptLink").href=link;$("sendLink").hidden=!hasWhatsApp();
- const draft=hasWhatsApp()?whatsappDraft(o):null;
- if(draft){$("sendLink").href=draft.url;$("copyOrderText").hidden=false;if(draft.manual)$("sendDesc").textContent=lang==="ar"?"الطلب طويل. انسخ نص الطلب، ثم افتح واتساب والصقه واضغط إرسال.":"Long order: copy the order text, open WhatsApp, paste it and press Send.";}else $("copyOrderText").hidden=true;
+ $("orderPreview").replaceChildren(E("div","total-row",branchNameLocal()+" · "+money(o.amount/1000)));
+ $("receiptLink").href=link;$("sendLink").hidden=!draft;$("sendAlternate").hidden=!draft;
+ $("orderMessageText").value=draft?.full||orderMessage(o,link);
+ $("orderMessageLabel").textContent=lang==="ar"?"نص الطلب الكامل":"Complete order message";
+ $("copyOrderText").hidden=!draft;
+ $("sendLink").textContent=T("sendWhatsapp");
+ if(draft){
+  $("sendLink").href=draft.url;
+  $("sendAlternate").href=alternativeWhatsAppUrl(draft,o.branch);
+  $("sendAlternate").textContent=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"")?(lang==="ar"?"فتح تطبيق واتساب":"Open WhatsApp app instead"):(lang==="ar"?"فتح واتساب ويب":"Open WhatsApp Web instead");
+  if(draft.manual){$("sendLink").textContent=lang==="ar"?"افتح واتساب والصق الطلب":"Open WhatsApp and paste order";
+   $("sendDesc").textContent=lang==="ar"?"الطلب طويل. انسخ نص الطلب أولاً، ثم افتح واتساب والصقه واضغط إرسال.":"This order is too long for automatic prefill. Copy the complete order below, open WhatsApp, paste it and press Send.";}
+  else if(draft.receiptSeparate)$("sendDesc").textContent=lang==="ar"?"سيفتح واتساب بنص طلبك. يمكنك نسخ رابط التفاصيل وإرساله أيضاً. اضغط إرسال في واتساب.":"WhatsApp will open with every order item and total. The photo receipt is available separately below. Press Send in WhatsApp.";
+ }
  $("copyOrderText").textContent=lang==="ar"?"نسخ نص الطلب":"Copy order text";
  $("receiptLink").hidden=false;$("copyLink").hidden=false;$("sendPicture").hidden=false;
  openModal("sendModal");
@@ -284,17 +309,25 @@ function submitDirect(event){
  if(!o){event.preventDefault();return;}
  if(!hasWhatsApp()){event.preventDefault();prepareOrderPreview(o);return;}
  const draft=whatsappDraft(o);
- if(draft.manual){event.preventDefault();prepareOrderPreview(o);return;}
- const url=draft.url;
- // Let the user's genuine anchor click navigate to the prepared WhatsApp URL.
- // No window.open, popup, iframe redirect or second submit button.
- event.currentTarget.href=url;
- // Only WhatsApp can confirm that the customer pressed Send.
+ // Do not use a popup or change the href during a click; in-app browsers
+ // may block new tabs or ignore a dynamically changed anchor destination.
+ // Open synchronously in the current tab while the customer gesture is active.
+ event.preventDefault();
+ prepareOrderPreview(o,draft);
+ if(draft.manual)return;
+ try{window.location.assign(draft.url);}catch{notify(lang==="ar"?"استخدم زر فتح واتساب أدناه":"Use Open WhatsApp or the alternate link in the order preview.");}
 }
 $("submitOrder").addEventListener("click",submitDirect);
 $("dockSubmit").addEventListener("click",submitDirect);
 $("previewOrder").addEventListener("click",()=>{const o=readySnapshot();if(o)prepareOrderPreview(o);});
-$("copyOrderText").addEventListener("click",async()=>{if(!selectedReceipt)return;try{await navigator.clipboard.writeText(whatsappDraft(selectedReceipt).full);notify(lang==="ar"?"تم نسخ الطلب":"Order text copied. Paste it in WhatsApp.");}catch{notify(T("copyFail"));}});
+$("copyOrderText").addEventListener("click",async()=>{
+ if(!selectedReceipt)return;
+ const field=$("orderMessageText");let copied=false;
+ try{await navigator.clipboard.writeText(field.value);copied=true;}catch{
+  field.focus();field.select();try{copied=document.execCommand("copy");}catch{}
+ }
+ notify(copied?(lang==="ar"?"تم نسخ الطلب":"Order copied. Paste it into WhatsApp and press Send."):(lang==="ar"?"حدد النص وانسخه يدوياً":"Select and copy the visible order text manually."));
+});
 $("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("receiptLink").href);notify(T("copied"));}catch(e){notify(T("copyFail"));}});
 async function serviceRequest(type){
  if(!menuReady){notify(lang==="ar"?"القائمة غير متاحة":"Refresh the live menu first.");return;}
