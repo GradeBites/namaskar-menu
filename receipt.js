@@ -2,7 +2,7 @@
 const root=document.getElementById("receiptContent");
 const E=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=String(value);return el;};
 const money=n=>(n/1000).toFixed(3)+" "+CONFIG.currency;
-function decode(token){if(typeof token!=="string"||token.length>16000||!/^[A-Za-z0-9_-]+$/.test(token))throw Error("Invalid link");return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(token.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));}
+function decode(token){if(typeof token!=="string"||token.length>150000||!/^[A-Za-z0-9_-]+$/.test(token))throw Error("Invalid link");return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(token.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));}
 function render(){
  root.replaceChildren();
  try{

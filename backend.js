@@ -5,7 +5,7 @@
   const key = String(config.publishableKey || "");
   const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && !!key && !key.startsWith("sb_secret_");
   const tokenKey = "namaskar-staff-session-v1";
-  let session = null;
+  let session = null,refreshInFlight=null;
   try { session = JSON.parse(sessionStorage.getItem(tokenKey) || "null"); } catch {}
   function save(s) { session = s; try { if(s)sessionStorage.setItem(tokenKey,JSON.stringify(s));else sessionStorage.removeItem(tokenKey); } catch {} }
   async function request(path,{method="GET",body,staff=false,prefer}={}) {
@@ -17,7 +17,8 @@
     else if(key.startsWith("eyJ"))headers.Authorization="Bearer "+key;
     if(body!==undefined)headers["Content-Type"]="application/json";
     if(prefer)headers.Prefer=prefer;
-    const res=await fetch(base+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
+    const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),15000);
+    let res;try{res=await fetch(base+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",signal:controller.signal});}catch(e){if(e.name==="AbortError")throw Error("Connection timed out. Please try again.");throw e;}finally{clearTimeout(deadline);}
     const raw=await res.text();let data=null;try{data=raw?JSON.parse(raw):null;}catch{data=raw;}
     if(!res.ok)throw Error(data?.message||data?.msg||data?.error_description||"Request failed ("+res.status+")");
     return data;
@@ -25,7 +26,8 @@
   async function refresh(){
     if(!session?.refresh_token)throw Error("Please sign in.");
     if((session.expires_at||0)>Date.now()/1000+60)return;
-    try{const d=await request("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:session.refresh_token}});save({...d,expires_at:Date.now()/1000+(d.expires_in||3600)});}catch(e){save(null);throw e;}
+    if(!refreshInFlight){const currentToken=session.refresh_token;refreshInFlight=(async()=>{try{const d=await request("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:currentToken}});if(session?.refresh_token===currentToken)save({...d,expires_at:Date.now()/1000+(d.expires_in||3600)});}catch(e){if(session?.refresh_token===currentToken)save(null);throw e;}finally{refreshInFlight=null;}})();}
+    return refreshInFlight;
   }
   async function signIn(email,password){
     const d=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});

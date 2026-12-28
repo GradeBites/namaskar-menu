@@ -18,7 +18,7 @@ const branchIds=["sohar","muscat-hills"];
 let branch=branchIds.includes(new URLSearchParams(location.search).get("branch"))?new URLSearchParams(location.search).get("branch"):"sohar";
 let menuReady=!window.NamaskarBackend?.configured, loadVersion=0;
 branchSelect.value=branch;
-const branchInfo=()=>CONFIG.locations.find(l=>l.id===branch);
+const branchInfo=(id=branch)=>CONFIG.locations.find(l=>l.id===id);
 const branchName=()=>branch==="sohar"?"Sohar":"Muscat Hills";
 const branchNameLocal=()=>lang==="ar"?(branch==="sohar"?"صحار":"مسقط هيلز"):branchName();
 const available=p=>!!p&&p.branches?.includes(branch);
@@ -46,7 +46,7 @@ async function syncBranch(){
  try{
   const [rows,settings]=await Promise.all([NamaskarBackend.api("namaskar_menu_items","branch=eq."+branch+"&available=eq.true&order=product_id.asc"),NamaskarBackend.api("namaskar_branches","id=eq."+branch)]);
   if(version!==loadVersion)return;
-  if(!Array.isArray(rows)||!rows.length||!settings?.length)throw Error("Menu is unavailable");
+  if(!Array.isArray(rows)||!rows.length||!settings?.length||!/^\d{8,15}$/.test(String(settings[0].whatsapp||"")))throw Error("Menu or branch contact is unavailable");
   for(const section of menuSections)section.querySelector(".menu-group-grid").replaceChildren();
   for(const row of rows){const group=menuSections.find(s=>s.dataset.category===row.category);if(group)group.querySelector(".menu-group-grid").append(buildLiveCard(row));}
   useCatalogue(document);menuCards=new Map(Array.from(document.querySelectorAll("#menuGrid article[data-id]"),card=>[Number(card.dataset.id),card]));bindMenu();
@@ -67,7 +67,7 @@ const units=n=>Math.round(Number(n)*1000);
 const items=()=>Object.entries(cart).filter(([id,q])=>available(product(id))&&q>0).map(([id,q])=>({p:product(id),qty:q,price:units(product(id).price)}));
 const total=()=>items().reduce((s,x)=>s+x.qty*x.price,0);
 const count=()=>items().reduce((s,x)=>s+x.qty,0);
-const waNumber=()=>String(branchInfo()?.whatsapp||CONFIG.whatsappNumber).replace(/\D/g,"").replace(/^00/,"");
+const waNumber=(id=branch)=>String(branchInfo(id)?.whatsapp||"").replace(/\D/g,"").replace(/^00/,"");
 const hasWhatsApp=()=>/^\d{8,15}$/.test(waNumber());
 const isLive=()=>!CONFIG.demoMode&&hasWhatsApp();
 function E(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;}
@@ -230,7 +230,7 @@ function receiptURL(o){
 }
 function orderMessage(o,link){
  const lines=[CONFIG.demoMode?"NAMASKAR — TEST ORDER (sample menu and prices)":"NAMASKAR — NEW FOOD ORDER",
-  "Branch: "+branchName(),o.mode==="car"?"Car order":"Table order",
+  "Branch: "+(o.branch==="sohar"?"Sohar":"Muscat Hills"),o.mode==="car"?"Car order":"Table order",
   "Customer: "+o.name,(o.mode==="car"?"Car: ":"Table: ")+o.place,""];
  o.rows.forEach(([id,q,p])=>lines.push(product(id).name+" × "+q+" — "+money(q*p/1000)));
  lines.push("","Items: "+o.rows.reduce((s,r)=>s+r[1],0),"Total: "+money(o.amount/1000));
@@ -240,9 +240,12 @@ function orderMessage(o,link){
  if(/^https?:/.test(link)&&!localTest)lines.push("","View complete order (images & details):",link);
  return lines.join("\n");
 }
-function waUrl(msg){
- return "https://wa.me/"+waNumber()+"?text="+encodeURIComponent(msg);
+function waUrl(msg,id=branch){
+ const number=waNumber(id);if(!/^\d{8,15}$/.test(number))throw Error("Branch WhatsApp is unavailable.");
+ return "https://wa.me/"+number+(msg?"?text="+encodeURIComponent(msg):"");
 }
+// Large orders can exceed reliable click-to-chat URL sizes; provide a copy/paste fallback.
+function whatsappDraft(o){const link=receiptURL(o),full=orderMessage(o,link),url=waUrl(full,o.branch);if(url.length<=7000)return {url,full,manual:false};return {url:waUrl("",o.branch),full,manual:true};}
 async function postToKitchen(type,o){
  if(!isLive()||!CONFIG.firebaseUrl)return;
  const payload={type,name:o.name,place:o.place,mode:o.mode,note:o.note,time:o.time,total:type==="order"?o.amount/1000:0,done:false,
@@ -270,7 +273,9 @@ function prepareOrderPreview(o){
  $("sendDesc").textContent=T(hasWhatsApp()?"sendDesc":"previewDesc");
  $("orderPreview").replaceChildren(E("div","total-row",money(o.amount/1000)));
  $("receiptLink").href=link;$("sendLink").hidden=!hasWhatsApp();
- if(hasWhatsApp())$("sendLink").href=waUrl(orderMessage(o,link));
+ const draft=hasWhatsApp()?whatsappDraft(o):null;
+ if(draft){$("sendLink").href=draft.url;$("copyOrderText").hidden=false;if(draft.manual)$("sendDesc").textContent=lang==="ar"?"الطلب طويل. انسخ نص الطلب، ثم افتح واتساب والصقه واضغط إرسال.":"Long order: copy the order text, open WhatsApp, paste it and press Send.";}else $("copyOrderText").hidden=true;
+ $("copyOrderText").textContent=lang==="ar"?"نسخ نص الطلب":"Copy order text";
  $("receiptLink").hidden=false;$("copyLink").hidden=false;$("sendPicture").hidden=false;
  openModal("sendModal");
 }
@@ -278,15 +283,18 @@ function submitDirect(event){
  const o=readySnapshot();
  if(!o){event.preventDefault();return;}
  if(!hasWhatsApp()){event.preventDefault();prepareOrderPreview(o);return;}
- const url=waUrl(orderMessage(o,receiptURL(o)));
+ const draft=whatsappDraft(o);
+ if(draft.manual){event.preventDefault();prepareOrderPreview(o);return;}
+ const url=draft.url;
  // Let the user's genuine anchor click navigate to the prepared WhatsApp URL.
  // No window.open, popup, iframe redirect or second submit button.
  event.currentTarget.href=url;
- if(isLive())postToKitchen("order",o);
+ // Only WhatsApp can confirm that the customer pressed Send.
 }
 $("submitOrder").addEventListener("click",submitDirect);
 $("dockSubmit").addEventListener("click",submitDirect);
 $("previewOrder").addEventListener("click",()=>{const o=readySnapshot();if(o)prepareOrderPreview(o);});
+$("copyOrderText").addEventListener("click",async()=>{if(!selectedReceipt)return;try{await navigator.clipboard.writeText(whatsappDraft(selectedReceipt).full);notify(lang==="ar"?"تم نسخ الطلب":"Order text copied. Paste it in WhatsApp.");}catch{notify(T("copyFail"));}});
 $("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("receiptLink").href);notify(T("copied"));}catch(e){notify(T("copyFail"));}});
 async function serviceRequest(type){
  if(!menuReady){notify(lang==="ar"?"القائمة غير متاحة":"Refresh the live menu first.");return;}
@@ -302,7 +310,7 @@ async function serviceRequest(type){
  window.location.href=waUrl(text);
 }
 $("waiterCall").addEventListener("click",()=>serviceRequest("waiter"));$("billRequest").addEventListener("click",()=>serviceRequest("bill"));
-function loadImage(src){if(!src)return Promise.resolve(null);return new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=src;});}
+function loadImage(src){if(!src)return Promise.resolve(null);return new Promise(resolve=>{const i=new Image();if(/^https:\/\//i.test(src))i.crossOrigin="anonymous";const timer=setTimeout(()=>resolve(null),6000);i.onload=()=>{clearTimeout(timer);resolve(i);};i.onerror=()=>{clearTimeout(timer);resolve(null);};i.src=src;});}
 $("sendPicture").addEventListener("click",async()=>{
  if(!selectedReceipt)return;const o=selectedReceipt,rows=o.rows;
  const canvas=document.createElement("canvas");canvas.width=920;canvas.height=330+rows.length*145+(o.note?140:65);const c=canvas.getContext("2d");if(!c)return;
@@ -314,7 +322,7 @@ $("sendPicture").addEventListener("click",async()=>{
  rows.forEach(([id,q,p],i)=>{const y=280+i*145;const im=imgs[i];if(im){const k=Math.min(120/im.naturalWidth,110/im.naturalHeight);c.drawImage(im,40+(120-im.naturalWidth*k)/2,y,im.naturalWidth*k,im.naturalHeight*k);}c.fillStyle="#16372c";c.font="bold 28px Arial";c.fillText(product(id).name.slice(0,40),im?180:40,y+40);c.font="25px Arial";c.fillText(q+" × "+money(p/1000)+"    "+money(p*q/1000),im?180:40,y+88);});
  const end=280+rows.length*145;c.fillStyle="#16372c";c.font="bold 38px Arial";c.fillText("Total: "+money(o.amount/1000),40,end+45);
  if(o.note){c.font="23px Arial";const noteLines=o.note.match(/.{1,65}(?:\s|$)|.{1,65}/gu)||[];noteLines.slice(0,3).forEach((line,i)=>c.fillText((i===0?"Note: ":"")+line,40,end+83+i*25));}
- canvas.toBlob(blob=>{if(!blob)return;const a=E("a");a.href=URL.createObjectURL(blob);a.download="namaskar-order.jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);notify(T("photoNote"));},"image/jpeg",.94);
+ try{canvas.toBlob(blob=>{if(!blob){notify(lang==="ar"?"تعذر حفظ الصورة":"Could not save picture.");return;}const a=E("a");a.href=URL.createObjectURL(blob);a.download="namaskar-order.jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);notify(T("photoNote"));},"image/jpeg",.94);}catch{notify(lang==="ar"?"تعذر حفظ الصورة":"Could not save picture. Use View complete order instead.");}
 });
 applyLang();syncBranch();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
